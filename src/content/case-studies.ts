@@ -71,14 +71,12 @@ const ETA_ACCESSIBILITY =
 
 /** 브랜치는 삭제될 수 있으므로 전부 커밋 SHA로 고정한다. */
 const CHAT_SHA = "f68fe5ddd03fa12910f8de6be32a6d5144f0cc0d";
-const CHAT_CONSUMER = `https://github.com/sjh9714/realtime-chat/blob/${CHAT_SHA}/src/main/java/com/realtime/chat/consumer/MessagePersistenceConsumer.java`;
 const CHAT_E2E = `https://github.com/sjh9714/realtime-chat/blob/${CHAT_SHA}/web/e2e/chat-flow.spec.ts`;
-/**
- * 2026-08-08 전달 완전성 재측정. 안내봇(`chat-bot`) 컨슈머 그룹이 같은 토픽에 붙은 뒤
- * 다시 잰 것이라, 그 전 기록(`18e7189`)은 현재 코드의 근거가 아니다.
- */
-const CHAT_DELIVERY_EVIDENCE =
-  "https://github.com/sjh9714/realtime-chat/blob/71fe9a0d5884d61cb838d4d87612c7750c214240/docs/evidence/RECEIVER_MATRIX_REPEAT3_2026-08-08.md";
+/** 2026-12-01 컨테이너 자원 제한 3회 반복 재측정 (커밋 957f594). */
+const CHAT_1201_SHA = "957f594d8326969ca4691b9a4193f21b3025692e";
+const CHAT_PERSIST_EVIDENCE = `https://github.com/sjh9714/realtime-chat/blob/${CHAT_1201_SHA}/docs/evidence/2026-12-01-persist-order/summary.json`;
+const CHAT_FANOUT_EVIDENCE = `https://github.com/sjh9714/realtime-chat/blob/${CHAT_1201_SHA}/docs/evidence/2026-12-01-fanout/summary.json`;
+const CHAT_RECONNECT_EVIDENCE = `https://github.com/sjh9714/realtime-chat/blob/${CHAT_1201_SHA}/docs/evidence/2026-12-01-reconnect/summary.json`;
 export const caseStudies: CaseStudy[] = [
   {
     id: "seat-contention",
@@ -362,36 +360,51 @@ export const caseStudies: CaseStudy[] = [
       "Redis 발행이 실패하면 Kafka ACK를 보류하고, 재전달에서 기존 DB 행으로 fan-out만 다시 시도",
     ],
     result: [
-      "DB 저장 실패를 주입하면 그 시점에 전달되지 않고, 재시도로 저장된 뒤에 전달되는 것을 e2e로 확인",
-      "Redis 발행 실패를 주입해도 저장은 1건인 채 전달만 지연되고 이후 정확히 한 번 도착",
-      "같은 clientMessageId로 두 번 보내도 저장 1건·전달 1건 — 인스턴스를 지정해 붙는 e2e가 고정",
+      "저장에 실패한 메시지 50건이 수정 전에는 다른 사람 화면에 모두 보였지만(전달 450건), 수정 후 3회 연속 0건",
+      "서버 2대에 나뉜 50명에게 100건을 보낸 3회 반복에서 기대 4,900건 모두 도착 — 누락 · 중복 · 순서 어긋남 0건",
+      "5초씩 끊겼다 붙은 10명이 1,200건 중 놓친 398~400건을 보충 조회로 모두 채웠고, 장애 주입 교차 노드 e2e도 통과",
     ],
     metrics: [
       {
-        label: "전달 완전성 (50명 한 방 · 두 노드 분산 · 3회)",
-        after: "기대 4,900건 전부 도착",
-        evidence: "verified",
+        label: "저장 실패 50건 화면 노출 (전 → 후)",
+        before: "50건 (전달 450건)",
+        after: "0건",
+        evidence: "measured",
         source: {
-          label: "재측정 기록 2026-08-08",
-          href: CHAT_DELIVERY_EVIDENCE,
+          label: "2026-12-01 재측정 · 3회 반복",
+          href: CHAT_PERSIST_EVIDENCE,
+        },
+        condition: "수정 전(ec3429c)과 현재 코드를 같은 컨테이너 제한 조건에서 비교",
+      },
+      {
+        label: "다중 서버 전달 (50명 · 2대 · 3회)",
+        after: "기대 4,900건 전부 도착",
+        evidence: "measured",
+        source: {
+          label: "2026-12-01 재측정 · 3회 반복",
+          href: CHAT_FANOUT_EVIDENCE,
         },
         condition:
-          "누락 0 · 중복 0 · 순서 위반 0. 로컬 Docker Compose 반복이라 성능 수치로 쓰지 않음",
+          "누락 0건 · 중복 0건 · 순서 어긋남 0건 · 컨테이너 자원 제한 로컬 반복",
       },
       {
-        label: "저장 순서 강제",
-        before: "컨슈머 2개 · 순서 보장 없음",
-        after: "컨슈머 1개 · DB 커밋 후 브로드캐스트",
-        evidence: "verified",
-        source: { label: "MessagePersistenceConsumer", href: CHAT_CONSUMER },
+        label: "재연결 보충 (5초 끊김 · 10명)",
+        before: "1,200건 중 398~400건 누락",
+        after: "0건",
+        evidence: "measured",
+        source: {
+          label: "2026-12-01 재측정 · 3회 반복",
+          href: CHAT_RECONNECT_EVIDENCE,
+        },
+        condition: "마지막 수신 ID 이후 보충 조회 · 3회 연속 누락 0건",
       },
       {
-        label: "장애를 일부러 주입했을 때",
+        label: "장애 주입 교차 노드 e2e",
         after: "저장 1건 · 전달 정확히 한 번",
         evidence: "verified",
         source: { label: "chat-flow.spec.ts", href: CHAT_E2E },
         condition:
-          "DB 저장 실패와 Redis 발행 실패를 주입 · 인스턴스를 지정해 붙는 교차 노드 e2e · 재접속 경계 포함",
+          "DB 저장 실패와 Redis 발행 실패를 주입 · MessagePersistenceConsumer 단일 컨슈머 검증",
       },
     ],
   },

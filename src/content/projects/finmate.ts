@@ -11,7 +11,7 @@ export const finmate: Project = {
   slug: "finmate",
   name: "FinMate — 청년 금융 온보딩",
   domain: "소셜 핀테크 — 원장 파생 지표 · 또래 비교 · 미션",
-  period: "2026.04 – 2026.07",
+  period: "2026.04 – 2026.08",
   role: "풀스택 — 앱의 프론트·백엔드 단독",
   team: "4명 — 기획 2 / 풀스택 1(본인) / 데이터 1 · 가가제작소, 하나금융그룹 × 금융감독원 2026 청년 금융인재",
   service: {

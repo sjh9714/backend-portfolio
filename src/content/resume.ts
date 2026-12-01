@@ -50,12 +50,29 @@ export const resume = {
   projects,
   activities: [
     {
-      name: "하나금융그룹 × SK텔레콤 Tech4Good 2026",
-      detail: "해커톤 — 교통약자 내비게이션 My ETA 개발 (15조 피프틴피프틴)",
+      name: "오픈소스 기여 · 공개 도구",
+      detail:
+        "외부 오픈소스 프로젝트 PR 90+건 머지(spec-kit · nvm · Black 등), dsh-win32 · krea2-wildcards · mergewarden 개발 · 배포 (2026.05 – )",
     },
     {
-      name: "하나금융그룹 청년 금융인재 양성 과정 (하나 파워온)",
-      detail: "금융·데이터 교육 과정 수료 활동",
+      name: "UMC 가톨릭대학교 11기",
+      detail: "Product Engineering - Web (2026.09 – )",
+    },
+    {
+      name: "11th NE(O)RDINARY HACKATHON",
+      detail: "Pocus 웹 프론트엔드 · 카메라 집중 판정 · 서버 연동 개발 (2026.11)",
+    },
+    {
+      name: "MEDILUX × 잇타 × UMC 하프 해커톤",
+      detail: "MOTIF 백엔드 · 규칙 기반 스쿼트 분석 로직 개발 (2026.11)",
+    },
+    {
+      name: "하나금융그룹 × 금융감독원 청년 금융인재 양성 프로젝트",
+      detail: "AI · 데이터 교육 및 FinMate 개발 · 결선 진출 (2026.04 – 2026.08)",
+    },
+    {
+      name: "하나금융그룹 × SK텔레콤 Tech4Good 2026",
+      detail: "해커톤 — 교통약자 배리어프리 길찾기 My ETA 개발 (2026.07 – 2026.08)",
     },
   ],
   education: [
