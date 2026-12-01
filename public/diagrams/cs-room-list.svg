@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-label="변경 전 조회 한 번으로 방과 멤버 전원을 함께 읽어 읽는 양이 방 수와 인원 수의 곱으로 늘던 경로와, 변경 후 목록에 필요한 값과 방별 마지막 메시지를 따로 읽어 읽는 양이 방 수에만 비례하는 경로를 비교한 도식">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0a0b0d"/>
+    </marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0016ec"/>
+    </marker>
+  </defs>
+  <style>
+    .b{fill:#fff;stroke:#0a0b0d;stroke-width:1.5}
+    .b2{fill:#f0f1fa;stroke:#dcdee8;stroke-width:1.5}
+    .bc{fill:#fff;stroke:#0016ec;stroke-width:2}
+    .t{fill:#0a0b0d;font:600 13px Pretendard,-apple-system,sans-serif}
+    .s{fill:#5a5f6e;font:11px Pretendard,-apple-system,sans-serif}
+    .m{fill:#5a5f6e;font:11px ui-monospace,Menlo,monospace}
+    .a{fill:#0016ec;font:600 12px ui-monospace,Menlo,monospace}
+    .ln{stroke:#0a0b0d;stroke-width:1.4;fill:none}
+    .lnb{stroke:#0016ec;stroke-width:1.4;fill:none}
+  </style>
+
+  <text x="20" y="28" class="m">GET /api/rooms · 방 50개 · 방마다 200명</text>
+  <line x1="20" y1="42" x2="860" y2="42" stroke="#0a0b0d" stroke-width="1.5"/>
+
+  <!-- BEFORE -->
+  <text x="20" y="76" class="t">변경 전 — 조회는 한 번, 방과 멤버 전원을 함께 읽는다</text>
+
+  <rect x="20" y="92" width="180" height="44" rx="2" class="b"/>
+  <text x="110" y="112" text-anchor="middle" class="s">SQL 1회</text>
+  <text x="110" y="128" text-anchor="middle" class="t">방 + 멤버 JOIN FETCH</text>
+
+  <line x1="200" y1="114" x2="242" y2="114" class="ln" marker-end="url(#ar)"/>
+  <rect x="248" y="92" width="260" height="44" rx="2" class="b2"/>
+  <text x="378" y="112" text-anchor="middle" class="s">방 수 × 인원 수만큼</text>
+  <text x="378" y="128" text-anchor="middle" class="t">멤버 Entity를 모두 만든다</text>
+
+  <line x1="508" y1="114" x2="550" y2="114" class="ln" marker-end="url(#ar)"/>
+  <rect x="556" y="92" width="304" height="44" rx="2" class="b"/>
+  <text x="708" y="112" text-anchor="middle" class="t">한 번 조회에 10,000행</text>
+  <text x="708" y="128" text-anchor="middle" class="s">목록에는 인원 수만 쓰는데 전원을 읽는다</text>
+
+  <text x="20" y="164" class="s">조회 횟수가 아니라 읽는 양이 방이 크고 많을수록 늘어난다.</text>
+
+  <line x1="20" y1="186" x2="860" y2="186" stroke="#dcdee8" stroke-width="1.5"/>
+
+  <!-- AFTER -->
+  <text x="20" y="222" class="t">변경 후 — 목록에 필요한 값만 따로 읽는다</text>
+
+  <rect x="20" y="238" width="180" height="44" rx="2" class="b"/>
+  <text x="110" y="258" text-anchor="middle" class="s">SQL 1회</text>
+  <text x="110" y="274" text-anchor="middle" class="t">내 방 목록</text>
+
+  <line x1="200" y1="260" x2="242" y2="260" class="lnb" marker-end="url(#arb)"/>
+  <rect x="248" y="238" width="398" height="44" rx="2" class="bc"/>
+  <text x="447" y="258" text-anchor="middle" class="a">constructor expression 프로젝션 (6개 값)</text>
+  <text x="447" y="274" text-anchor="middle" class="s">인원 수는 COUNT로 · 멤버 Entity를 만들지 않는다</text>
+
+  <rect x="248" y="292" width="398" height="40" rx="2" class="b"/>
+  <text x="447" y="309" text-anchor="middle" class="t">방별 마지막 메시지는 roomIds IN 배치 1회</text>
+  <text x="447" y="325" text-anchor="middle" class="s">상대 닉네임 조회는 1:1 방이 있을 때만 1회 더</text>
+
+  <line x1="646" y1="260" x2="688" y2="260" class="lnb" marker-end="url(#arb)"/>
+  <rect x="694" y="238" width="166" height="44" rx="2" class="b"/>
+  <text x="777" y="258" text-anchor="middle" class="a">100행 · SQL 2회</text>
+  <text x="777" y="274" text-anchor="middle" class="s">방 수에만 비례</text>
+
+  <text x="20" y="364" class="s">같은 사용자의 두 번째 조회는 Redis 캐시가 받아 DB 조회 0회</text>
+  <text x="20" y="400" class="m">행 수 · SQL 수는 pg_stat_statements로 앱 밖에서 센 값 (2026-12-01, 3회 반복)</text>
+</svg>

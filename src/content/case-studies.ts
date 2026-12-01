@@ -29,8 +29,14 @@ const CONCERT_PERF =
   "https://github.com/sjh9714/concert-booking/blob/96c0708a8f6dbf1c8642af97eb5119904ce5911a/docs/PERF_RESULT.md";
 const BILLING_PERF =
   "https://github.com/sjh9714/ai-usage-billing-gateway/blob/74e5ca9ec5837fef8d0cf181c4c21aa3cd3cd871/docs/PERF_RESULT.md";
-const CHAT_REPO_QUERY =
-  "https://github.com/sjh9714/realtime-chat/blob/6d69705e8e621e222d458efa64473ddeb5a445a0/src/main/java/com/realtime/chat/repository/ChatRoomRepository.java";
+/**
+ * 2026-12-01 채팅방 목록 재측정. 2월 커밋(787781c)과 현재 커밋을 같은 컨테이너 조건에서 띄워
+ * 한 번 조회에 DB가 돌려준 행과 SQL 문 수를 3회씩 쟀다. 환경 기록과 회차별 원본이 같은 폴더에 있다.
+ */
+const CHAT_ROOMLIST_EVIDENCE =
+  "https://github.com/sjh9714/realtime-chat/blob/957f594d8326969ca4691b9a4193f21b3025692e/docs/evidence/2026-12-01-room-list/summary.json";
+const CHAT_ROOMLIST_TEST =
+  "https://github.com/sjh9714/realtime-chat/blob/957f594d8326969ca4691b9a4193f21b3025692e/src/test/java/com/realtime/chat/ChatRoomListQueryCountIntegrationTest.java";
 const CHAT_SCHEMA =
   "https://github.com/sjh9714/realtime-chat/blob/6d69705e8e621e222d458efa64473ddeb5a445a0/src/main/resources/db/migration/V1__create_initial_schema.sql";
 /**
@@ -66,13 +72,6 @@ const CHAT_E2E = `https://github.com/sjh9714/realtime-chat/blob/${CHAT_SHA}/web/
  */
 const CHAT_DELIVERY_EVIDENCE =
   "https://github.com/sjh9714/realtime-chat/blob/71fe9a0d5884d61cb838d4d87612c7750c214240/docs/evidence/RECEIVER_MATRIX_REPEAT3_2026-08-08.md";
-/**
- * 2026-08-08에 최적화 직전 커밋(787781c)을 꺼내 현재 커밋과 같은 k6 스크립트로 나란히 잰 기록.
- * 포화 전(10 VU)과 포화(200 VU) 두 구간을 함께 싣고, 후자의 p95는 개선 지표가 아님을 밝히고 있다.
- */
-const CHAT_NPLUS1_BEFORE_AFTER =
-  "https://github.com/sjh9714/realtime-chat/blob/6d69705e8e621e222d458efa64473ddeb5a445a0/docs/evidence/NPLUS1_BEFORE_AFTER_2026-08-08.md";
-
 export const caseStudies: CaseStudy[] = [
   {
     id: "seat-contention",
@@ -176,63 +175,61 @@ export const caseStudies: CaseStudy[] = [
     id: "n-plus-one",
     projectSlug: "realtime-chat",
     domain: "채팅방 목록 조회 · 쿼리와 인덱스",
-    title:
-      "채팅방 목록이 방 개수만큼 쿼리를 날리던 것을 한 번에 모아 101회 → 3회",
+    title: "채팅방 목록이 방마다 멤버 전원을 읽던 것을 줄여 10,000행 → 100행",
     figure: {
-      src: "/diagrams/cs-nplus1.svg",
-      alt: "변경 전 Entity 그래프 로드로 방마다 추가 쿼리가 발생하는 경로와, 변경 후 JPQL 프로젝션 1회에 IN 배치 조회 2회를 더해 3회로 고정되는 경로를 비교한 도식",
-      caption: "변경 전 / 후 — 방 개수에 비례하던 쿼리를 3회로 고정",
+      src: "/diagrams/cs-room-list.svg",
+      alt: "변경 전 조회 한 번으로 방과 멤버 전원을 함께 읽어 읽는 양이 방 수와 인원 수의 곱으로 늘던 경로와, 변경 후 목록에 필요한 값과 방별 마지막 메시지를 따로 읽어 읽는 양이 방 수에만 비례하는 경로를 비교한 도식",
+      caption: "변경 전 / 후 — 방 수 × 인원 수로 늘던 읽기를 방 수에만 비례하게",
     },
     cause: [
-      "채팅방 목록 API가 Entity 그래프를 로드한 뒤 DTO로 변환하는 구조라 컬렉션 접근마다 Lazy Loading 발생",
-      "방 N개당 채팅방 N회 + 멤버 컬렉션 N회 + 최초 1회 = 2N+1 쿼리, 방 50개 기준 101회",
-      "JOIN FETCH로 묶어도 DTO 변환 과정에서 컬렉션 접근이 남아 근본 해결 불가",
+      "목록에 필요한 값은 방 이름 · 인원 수 · 읽지 않은 수 정도인데, 초기 코드는 방과 멤버 전원을 JOIN FETCH로 한꺼번에 읽어 Entity로 만든 뒤 DTO로 변환",
+      "SQL은 한 번이었지만 읽는 양이 방 수 × 인원 수로 늘어, 방 50개 · 방마다 200명이면 한 번 조회에 10,000행",
+      "예전 카피는 이를 방 개수만큼 쿼리가 느는 N+1로 적었으나, 그 커밋을 다시 띄워 PostgreSQL에서 세어 보니 SQL 수는 방 개수와 무관",
     ],
     approach: [
-      "목록에 필요한 6개 값(방 ID·이름·타입·멤버 수·읽지 않은 수·생성일)만 JPQL constructor expression으로 직접 조회해 Entity 로드를 없애고, 나중에 붙인 표시 이름·최근 메시지 미리보기도 roomIds IN 배치 쿼리 2개로 처리",
-      "커서 페이지네이션 · 멱등성 체크 · unread 계산 · 멤버 확인 4개 쿼리를 EXPLAIN ANALYZE로 실행계획까지 확인한 뒤 인덱스 5개 설계",
+      "목록에 필요한 6개 값만 JPQL constructor expression으로 읽고 최근 메시지 미리보기는 roomIds IN 배치 조회로 처리, 핵심 쿼리 4개는 EXPLAIN ANALYZE로 확인해 인덱스 5개 설계",
+      "재측정 중 1:1 방 표시 이름용 상대 닉네임 조회가 그룹 방에서도 멤버 전원을 읽던 것을 찾아 1:1 방에만 조회하도록 수정",
       "Redis Cache Aside(TTL 5분)에서 자주 일어나는 이벤트만 선택 무효화 — 메시지 수신은 해당 방 멤버의 키만, 읽음 처리는 해당 사용자 키만 제거하고 커밋 이후에 실행. 드물게 일어나는 방 생성·참여는 전체 무효화로 남김",
     ],
     result: [
-      "방 개수에 비례하던 2N+1 구조를 제거 — 방이 50개든 500개든 프로젝션 1회 + 배치 조회 2회로 총 3회 고정",
-      "최적화 직전 커밋을 꺼내 같은 부하 도구로 나란히 재보니 중앙값 9.9ms → 1.8ms, 처리량 41 → 65 반복/초",
-      "다만 200 VU에서는 양쪽 다 포화라 p95가 나아지지 않았다 — 병목을 없앤 만큼 더 받아들이고 큐가 길어진다",
+      "방 50개 · 방마다 200명 기준 한 번 조회에 DB가 돌려준 행 10,000 → 100, 응답 48.3ms → 13.5ms (사용자 10명 중앙값, 3회 반복)",
+      "SQL은 1회 → 2회로 오히려 늘었지만 읽는 양은 방 수에만 비례 — 방이 10개든 50개든 2회로 같고 테스트로 고정",
+      "같은 사용자의 두 번째 조회는 Redis 캐시가 받아 DB 조회 0회",
     ],
     metrics: [
       {
-        label: "목록 조회 쿼리 수 (방 N개)",
-        before: "2N+1회",
-        after: "3회 고정",
+        label: "한 번 조회에 DB가 돌려준 행 (방 50개 · 방마다 200명)",
+        before: "10,000행",
+        after: "100행",
+        evidence: "measured",
+        source: {
+          label: "2026-12-01 재측정 · 3회 반복",
+          href: CHAT_ROOMLIST_EVIDENCE,
+        },
+        condition:
+          "2월 커밋(787781c)과 현재 커밋을 같은 컨테이너 조건에서 띄워 pg_stat_statements로 집계",
+      },
+      {
+        label: "응답 시간 중앙값 (같은 조건 · 첫 조회)",
+        before: "48.3ms",
+        after: "13.5ms",
+        evidence: "measured",
+        source: {
+          label: "2026-12-01 재측정 · 3회 반복",
+          href: CHAT_ROOMLIST_EVIDENCE,
+        },
+        condition: "사용자 10명의 중앙값 · 부하를 거는 쪽과 서버가 같은 노트북",
+      },
+      {
+        label: "목록 조회 SQL 문 수 (방 10개 · 50개)",
+        before: "1회",
+        after: "2회",
         evidence: "verified",
         source: {
-          label: "ChatRoomRepository · ChatRoomService",
-          href: CHAT_REPO_QUERY,
+          label: "ChatRoomListQueryCountIntegrationTest",
+          href: CHAT_ROOMLIST_TEST,
         },
-        condition:
-          "방 50개 기준 101회 → 3회 · 프로젝션 1 + IN 배치 2 · 코드로 확인되는 구조적 카운트",
-      },
-      {
-        label: "응답 시간 중앙값 (10 VU · 포화 전)",
-        before: "9.9ms",
-        after: "1.8ms",
-        evidence: "measured",
-        source: {
-          label: "최적화 전후 나란히 측정 2026-08-08",
-          href: CHAT_NPLUS1_BEFORE_AFTER,
-        },
-        condition:
-          "최적화 직전 커밋(787781c)과 현재 커밋을 같은 k6 스크립트로 연달아 측정 · 인덱스·캐시 변경도 함께 포함된 값",
-      },
-      {
-        label: "처리량 (10 VU · 포화 전)",
-        before: "41 반복/초",
-        after: "65 반복/초",
-        evidence: "measured",
-        source: {
-          label: "최적화 전후 나란히 측정 2026-08-08",
-          href: CHAT_NPLUS1_BEFORE_AFTER,
-        },
-        condition: "200 VU에서는 양쪽 다 포화라 p95가 나아지지 않는다 — 근거 문서에 함께 적었다",
+        condition: "방 개수와 무관하게 같은 수 · 1:1 방이 있으면 상대 닉네임 조회 1회 추가",
       },
       {
         label: "조회 부하 RPS / p95 (3회 반복)",
@@ -243,7 +240,7 @@ export const caseStudies: CaseStudy[] = [
           href: CHAT_REST_EVIDENCE,
         },
         condition:
-          "2026-08-06 재측정 · 앱을 Docker로 띄운 별도 실행이라 위 전후 비교와 같은 조건이 아니다 · 개선율 아님",
+          "2026-08-06 재측정 · 위 행 수 측정과 다른 실행이라 비교 대상이 아니다 · 개선율 아님",
       },
       {
         label: "HTTP 실패 (3회 합계 398,256 요청)",

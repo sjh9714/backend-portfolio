@@ -230,8 +230,10 @@ test("realtime-chat — 재측정 수치를 싣고, 전후 비교의 범위를 �
   // 2026-08-06 재측정 결과는 실려 있어야 한다
   expect(body).toContain("1,806");
 
-  // 2026-08-08에 최적화 직전 커밋과 나란히 잰 전후도 실려 있어야 한다
-  expect(body).toContain("1.8ms");
+  // 2026-12-01에 2월 커밋과 나란히 잰 목록 조회 전후도 실려 있어야 한다
+  expect(body).toContain("10,000행");
+  // 사실이 아니었던 예전 수치는 화면에 없어야 한다
+  expect(body).not.toContain("101회");
 
   // 그 수치가 무엇의 전후인지, 어떤 실행과 비교할 수 없는지를 「주장하지 않는 것」에 함께 적는다
   await expect(page.getByText("주장하지 않는 것")).toBeVisible();
