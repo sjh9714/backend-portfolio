@@ -195,6 +195,15 @@ export const eta: Project = {
         ],
       },
     ],
+    domainDiagrams: [
+      {
+        src: "/diagrams/domain/eta-contract.webp",
+        alt: "My ETA 도메인 계약: UserProfile, Accessibility UNKNOWN 격리 계약, NavSession GPS 비저장 경계 및 3상태 판정 기준",
+        width: 2080,
+        height: 1164,
+        caption: "도메인 · API 계약: 개인화 프로필, UNKNOWN 격리 규칙, 원본 GPS 미저장 프라이버시 경계",
+      },
+    ],
   },
   summary: [
     "경로에 접근성 정보를 붙일 때 구간마다 외부를 차례로 묻던 것을 같이 물어 **대기 3,097ms → 52ms**, **외부 호출 60회 → 20회**",

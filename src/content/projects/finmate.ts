@@ -195,6 +195,22 @@ export const finmate: Project = {
         ],
       },
     ],
+    domainDiagrams: [
+      {
+        src: "/diagrams/domain/finmate-erd.webp",
+        alt: "FinMate 도메인 모델: finmate_user와 persona 1:1 분리 및 ledger_entry, persona_month, point_ledger, diary_entry 1:N 관계",
+        width: 2080,
+        height: 1388,
+        caption: "도메인 스키마: 로그인 계정과 2,000명 모집단을 분리하고 거래 원장을 유일한 진실로 두는 구조",
+      },
+      {
+        src: "/diagrams/domain/finmate-diary-state.webp",
+        alt: "FinMate AI 그림일기 비동기 상태 기계: PENDING, SUBMITTED, READY, FAILED 전이와 submitted_at 기준 자동 회수",
+        width: 2080,
+        height: 974,
+        caption: "비동기 상태 기계: 외부 fal.ai 호출 동안 DB 행 잠금 대신 상태 값 선점과 무응답 회수",
+      },
+    ],
   },
   summary: [
     "또래 비교가 매 요청 432,000행 원장을 세던 것을 사람 × 월 사전 집계로 바꿔 **p50 68.3ms → 3.5ms** · p95 87.2ms → 4.7ms",

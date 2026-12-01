@@ -85,6 +85,14 @@ export interface ArchitectureBlock {
   items: string[];
 }
 
+export interface DomainDiagram {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+}
+
 export interface ProductStory {
   /** 홈 풀폭 쇼케이스와 상세 헤더에 쓰이는 한 줄 가치 제안 */
   tagline: string;
@@ -100,6 +108,8 @@ export interface ProductStory {
   showcase?: ShowcaseItem[];
   /** 03. 전체 구조 — 제품 · 시스템 아키텍처 블록 */
   architecture: ArchitectureBlock[];
+  /** 03. 도메인 · 상태 설계 시각 다이어그램 (@2x WebP) */
+  domainDiagrams?: DomainDiagram[];
 }
 
 export interface Project {

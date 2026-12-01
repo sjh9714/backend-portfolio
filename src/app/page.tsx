@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Hero } from "@/components/hero";
 import { HomeJsonLd } from "@/components/json-ld";
+import { OpenSourceSection } from "@/components/open-source-section";
 import { SiteHeader } from "@/components/site-header";
 import { FeaturedWork } from "@/components/work/featured-work";
 import { profile } from "@/content/profile";
@@ -57,6 +58,7 @@ export default function Home() {
       <main>
         <Hero />
         <FeaturedWork />
+        <OpenSourceSection />
       </main>
       <SiteFooter />
     </div>

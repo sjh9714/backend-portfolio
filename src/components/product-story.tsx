@@ -218,7 +218,7 @@ export function ProductStorySection({ project }: { project: Project }) {
         </div>
       </section>
 
-      {/* ── 03. 시스템 구조 (시각 아키텍처 다이어그램) ── */}
+      {/* ── 03. 시스템 구조 (시각 아키텍처 + 도메인 · 상태 설계) ── */}
       <section aria-label="전체 구조" className="border-t border-[var(--color-line)] pt-14">
         <p className={`text-sm font-bold ${theme.text}`}>03 시스템 구조</p>
         <h2 className="card-title mt-2 text-[var(--color-fg)]">아키텍처</h2>
@@ -226,6 +226,41 @@ export function ProductStorySection({ project }: { project: Project }) {
         <div className="mt-8">
           <ArchitectureDiagram slug={project.slug} accent={accent} />
         </div>
+
+        {story.domainDiagrams && story.domainDiagrams.length > 0 && (
+          <div className="mt-12">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-lg font-bold tracking-tight text-[var(--color-fg)] sm:text-xl">
+                도메인 · 상태 설계
+              </h3>
+              <span className="font-mono text-xs font-semibold text-[var(--color-muted)]">
+                Schema &amp; Lifecycle
+              </span>
+            </div>
+
+            <div className="mt-5 space-y-6">
+              {story.domainDiagrams.map((diagram) => (
+                <figure key={diagram.src} className="m-0">
+                  <div className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-white shadow-[0_8px_28px_-20px_rgba(15,23,42,0.16)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={diagram.src}
+                      alt={diagram.alt}
+                      width={diagram.width}
+                      height={diagram.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="block h-auto w-full"
+                    />
+                  </div>
+                  <figcaption className="mt-3 text-center text-xs leading-relaxed text-[var(--color-muted)] sm:text-sm">
+                    {diagram.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
     </div>
   );

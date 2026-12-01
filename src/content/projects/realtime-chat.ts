@@ -130,6 +130,15 @@ export const realtimeChat: Project = {
         ],
       },
     ],
+    domainDiagrams: [
+      {
+        src: "/diagrams/domain/realtime-chat-lifecycle.webp",
+        alt: "Realtime Chat 저장 후 전달 생명주기(ACCEPTED, KAFKA, DB COMMIT, PERSISTED)와 5초 단절 재연결 3단계 복구",
+        width: 2080,
+        height: 1370,
+        caption: "메시지 생명주기와 재연결 복구: DB 커밋 후 브로드캐스트 및 lastReceivedId 3단계 빈 구간 복구",
+      },
+    ],
   },
   summary: [
     "채팅방 목록이 방마다 멤버 전원을 읽던 조회를 필요한 값만 읽게 바꿔 방 50개 · 방마다 200명 기준 **10,000행 → 100행, 48.3ms → 13.5ms**",

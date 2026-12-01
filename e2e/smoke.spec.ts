@@ -214,3 +214,29 @@ test("이력서 — PDF 링크가 유효하다", async ({ page, request }) => {
   const res = await request.get("/resume-sung-jinhyuk.pdf");
   expect(res.status()).toBe(200);
 });
+
+test("홈 — 오픈소스 PR 90+와 공개 도구 3종 섹션이 렌더링된다", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("#open-source");
+  await expect(section).toBeVisible();
+  for (const label of ["github/spec-kit", "nvm-sh/nvm", "psf/black", "mergewarden", "dsh-win32", "krea2-wildcards"]) {
+    await expect(section).toContainText(label);
+  }
+});
+
+test("상세 — 4개 프로젝트 모두 도메인 · 상태 설계 다이어그램이 정상 로드된다", async ({ page }) => {
+  for (const slug of ["finmate", "eta", "concert-booking", "realtime-chat"]) {
+    await page.goto(`/projects/${slug}`);
+    const archSection = page.locator('section[aria-label="전체 구조"]');
+    const imgs = archSection.locator('img[src^="/diagrams/domain/"]');
+    const count = await imgs.count();
+    expect(count, `${slug}: 도메인 다이어그램 누락`).toBeGreaterThanOrEqual(1);
+    for (let i = 0; i < count; i++) {
+      const img = imgs.nth(i);
+      await img.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+  }
+});
