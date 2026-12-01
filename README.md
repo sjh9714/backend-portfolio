@@ -2,7 +2,7 @@
 
 Product Engineer · Backend Developer 포트폴리오 사이트 소스입니다. 배포된 화면은 [sjh9714.vercel.app](https://sjh9714.vercel.app)에서 확인할 수 있습니다.
 
-Next.js 정적 내보내기(`output: "export"`)로 빌드해 Vercel에 배포합니다. **핵심 프로젝트 4개**(FinMate · My ETA · Concert Booking · Realtime Chat), 문제 해결 사례 6개, Read.cv 스타일 이력서(`/resume` · A4 PDF 자동 생성)를 포함합니다.
+Next.js 정적 내보내기(`output: "export"`)로 빌드해 Vercel에 배포합니다. **핵심 프로젝트 4개**(FinMate · My ETA · Concert Booking · Realtime Chat), 홈 `오픈소스 · 공개 도구` 섹션(PR 90+ · 도구 3종), 프로젝트별 `@2x` 도메인 · 상태 설계 다이어그램, 문제 해결 사례 6개, Read.cv 스타일 이력서(`/resume` · A4 PDF 자동 생성)를 포함합니다.
 
 ## 실행
 
@@ -43,7 +43,7 @@ npm run lint          # ESLint
 npm run lint:writing  # 글 · 수치 · PDF 해시 검사
 npm run typecheck     # TypeScript strict
 npm run build         # 13개 정적 페이지 생성
-npx playwright test   # e2e 24개 (WCAG 2.1 AA 접근성 포함)
+npx playwright test   # e2e 26개 (WCAG 2.1 AA 접근성 포함)
 ```
 
 GitHub Actions CI가 위 전체 검사와 모바일 Lighthouse 게이트(성능 90 이상 · 접근성 100)를 실행합니다.
