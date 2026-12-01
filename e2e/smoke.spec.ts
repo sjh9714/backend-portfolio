@@ -223,6 +223,19 @@ test("금지 수치가 어느 화면에도 렌더되지 않는다", async ({ pag
   }
 });
 
+test("concert-booking — 2026-11-30 재측정 수치를 싣고 예전 단일 실행 수치를 싣지 않는다", async ({
+  page,
+}) => {
+  await page.goto("/projects/concert-booking");
+  const body = await page.locator("body").innerText();
+
+  expect(body).toContain("577");
+  expect(body).toContain("1,476ms");
+  expect(body).toContain("346ms");
+  expect(body).not.toContain("106ms");
+  expect(body).not.toContain("594/594");
+});
+
 test("realtime-chat — 재측정 수치를 싣고, 전후 비교의 범위를 함께 적는다", async ({ page }) => {
   await page.goto("/projects/realtime-chat");
   const body = await page.locator("body").innerText();

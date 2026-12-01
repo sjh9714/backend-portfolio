@@ -25,8 +25,15 @@ import type { CaseStudy } from "./types";
  * "historical unpinned archive"로 표시하며 경계한 바로 그 상태다.
  * 이 네 개는 그 규칙을 어기고 있어 2026-08-09에 고정했다.
  */
-const CONCERT_PERF =
-  "https://github.com/sjh9714/concert-booking/blob/96c0708a8f6dbf1c8642af97eb5119904ce5911a/docs/PERF_RESULT.md";
+/**
+ * 2026-11-30 좌석 예약 재측정. 앱 · PostgreSQL · Kafka 각 CPU 2개 · 2GB, Redis CPU 1개 · 512MB
+ * 제한 Docker 스택에서 워밍업 1회 뒤 본측정 3회를 실행했다. 전부 커밋 SHA로 고정한다.
+ */
+const CONCERT_SHA = "17867c570201b11bc40b94d90d973935debda60d";
+const CONCERT_HOT_SEAT_EVIDENCE = `https://github.com/sjh9714/concert-booking/blob/${CONCERT_SHA}/docs/evidence/2026-11-30-hot-seat/summary.json`;
+const CONCERT_COUNTER_EVIDENCE = `https://github.com/sjh9714/concert-booking/blob/${CONCERT_SHA}/docs/evidence/2026-11-30-counter-row/summary.json`;
+const CONCERT_RETRY_EVIDENCE = `https://github.com/sjh9714/concert-booking/blob/${CONCERT_SHA}/docs/evidence/2026-11-30-retry/summary.json`;
+const CONCERT_CANCEL_EVIDENCE = `https://github.com/sjh9714/concert-booking/blob/${CONCERT_SHA}/docs/evidence/2026-11-30-cancel-replay/summary.json`;
 const BILLING_PERF =
   "https://github.com/sjh9714/ai-usage-billing-gateway/blob/74e5ca9ec5837fef8d0cf181c4c21aa3cd3cd871/docs/PERF_RESULT.md";
 /**
@@ -77,13 +84,12 @@ export const caseStudies: CaseStudy[] = [
     id: "seat-contention",
     projectSlug: "concert-booking",
     domain: "좌석 예약 · 동시성 제어",
-    title:
-      "동시 예매 중복 판매를 막는 락 3종을 같은 조건에서 비교 — oversell 0건",
+    title: "동시 예매 중복 판매를 막는 락 3종 비교 — 3회 연속 oversell 0건",
     figure: {
       src: "/diagrams/cs-seat-contention.svg",
-      alt: "동일 좌석 경합 시 비관적 락·낙관적 락·Redis 분산 락 각각의 커밋 경로와 차단 지점을 비교한 구조도",
+      alt: "동일 좌석 경합 시 비관적 락 · 낙관적 락 · Redis 분산 락 각각의 커밋 경로와 차단 지점, 3회 반복 측정 p95 중앙값을 비교한 구조도",
       caption:
-        "전략별 차단 지점 — 락 대기 / 커밋 시점 버전 검사 / Redis 재고 선차감",
+        "전략별 차단 지점 — 락 대기 / 커밋 시점 버전 검사 / Redis 분산 잠금",
     },
     cause: [
       '좌석이 남았는지 보는 것과 예약을 남기는 것이 한 번에 처리되지 않으면, 두 요청이 같은 "잔여 있음"을 읽고 둘 다 예약을 기록',
@@ -91,37 +97,56 @@ export const caseStudies: CaseStudy[] = [
       '"충돌이 잦으면 비관적 락, 드물면 낙관적 락"이라는 통념만으로는 이 도메인에 어느 쪽이 맞는지 판단 근거 없음',
     ],
     approach: [
-      "비관적 락 · 낙관적 락 · Redis 분산 락을 같은 예약 도메인 위에 전략 패턴으로 구현하고 실행 시 플래그로 교체",
-      "k6 시나리오를 전략만 바꿔 동일 조건으로 실행 (100 VU · 동일 좌석 1개 · VU당 1회)",
-      "매 실행 전 좌석·Redis 재고·대기열을 같은 상태로 되돌리고, 끝난 뒤 성공·실패 건수를 실제 좌석 상태와 대조",
+      "비관적 락 · 낙관적 락 · Redis 분산 락을 같은 예약 도메인 위에 전략 패턴으로 구현하고 설정 플래그로 교체",
+      "앱 · DB · Kafka를 각 CPU 2개 · 2GB로 제한한 Docker 스택에서 100 VU 동일 좌석 시나리오를 워밍업 1회 뒤 3회 반복",
+      "매 실행 전 좌석 · Redis 재고 · 대기열을 같은 상태로 되돌리고 끝난 뒤 예약 건수와 실제 좌석 상태를 대조",
     ],
     result: [
-      "세 전략 모두 성공 1건 / 실패 99건 / oversell 0건 — 동일 좌석 경합에서 중복 판매 차단 확인",
-      "p95는 낙관 106ms · Redis 145ms · 비관 215ms로 벌어져 락 대기 비용이 응답 시간에 직결됨을 확인",
-      "결제·만료 race와 멱등 replay, 대기열 토큰 우회까지 같은 시나리오에 넣어 3전략 × 3회 반복 — 체크 594/594 통과",
+      "세 전략 모두 3회 연속 성공 1건 · 실패 99건 · oversell 0건 — 동일 좌석 경합에서 중복 판매 차단 확인",
+      "예약 요청 p95 중앙값은 낙관 577ms · 비관 582ms · 분산 764ms로 Redis 왕복이 추가되는 분산 락이 가장 느림",
+      "같은 조건에서 같은 멱등 키 재시도 100건 중복 0건, 옛 취소 이벤트 재처리 오해제 좌석 50개 → 0개까지 함께 검증",
     ],
     metrics: [
       {
         label: "동일 좌석 100 VU oversell",
         after: "0건",
         evidence: "measured",
-        source: { label: "PERF_RESULT §4-A", href: CONCERT_PERF },
-        condition: "로컬 Docker · 3전략 모두 · 단일 실행",
+        source: {
+          label: "2026-11-30 재측정 · 3회 반복",
+          href: CONCERT_HOT_SEAT_EVIDENCE,
+        },
+        condition: "컨테이너 자원 제한 · 3전략 모두 3회 연속 성공 1건 · 실패 99건",
       },
       {
-        label: "p95 (낙관 / Redis / 비관)",
-        after: "106 / 145 / 215ms",
+        label: "예약 요청 p95 중앙값 (낙관 / 비관 / 분산)",
+        after: "577 / 582 / 764ms",
         evidence: "measured",
-        source: { label: "PERF_RESULT §4-A", href: CONCERT_PERF },
-        condition: "100 VU · 동일 좌석 1개",
+        source: {
+          label: "2026-11-30 재측정 · 3회 반복",
+          href: CONCERT_HOT_SEAT_EVIDENCE,
+        },
+        condition: "100 VU · 동일 좌석 1개 · 3회 범위 517~672 / 519~632 / 732~889ms",
       },
       {
-        label: "시나리오 체크 통과",
-        after: "594 / 594",
+        label: "같은 멱등 키 재시도 100건 중복",
+        after: "0건",
         evidence: "measured",
-        source: { label: "PERF_RESULT §4", href: CONCERT_PERF },
-        condition:
-          "결제·만료 race · 멱등 replay · 대기열 토큰 우회 · 3전략 × 3회 반복",
+        source: {
+          label: "2026-11-30 재측정 · 3회 반복",
+          href: CONCERT_RETRY_EVIDENCE,
+        },
+        condition: "사용자 50명 예매 · 결제 100건 재시도 모두 처음과 같은 결과 반환",
+      },
+      {
+        label: "옛 취소 이벤트 재처리 오해제 좌석",
+        before: "50개",
+        after: "0개",
+        evidence: "measured",
+        source: {
+          label: "2026-11-30 재측정 · 3회 반복",
+          href: CONCERT_CANCEL_EVIDENCE,
+        },
+        condition: "좌석 소유권 검사 적용 · Kafka 20초 중단 중 취소 50건도 Outbox로 반환",
       },
     ],
   },
@@ -129,44 +154,51 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "shared-counter",
     projectSlug: "concert-booking",
-    domain: "좌석 예약 · 낙관적 락 충돌 원인 규명",
-    title: "다른 좌석인데 예매가 서로 실패하던 원인을 찾아 성공률 40% → 100%",
+    domain: "좌석 예약 · 잔여석 카운터 경합 제거",
+    title: "잔여석 카운터 경합을 좌석 잠금으로 제거 — 1,476ms → 346ms",
     figure: {
       src: "/diagrams/cs-shared-counter.svg",
-      alt: "서로 다른 좌석 row를 대상으로 한 예약들이 공통으로 감소시키는 잔여석 카운터 row에서 버전 충돌이 발생하는 구조도",
+      alt: "서로 다른 좌석 예약이 잔여석 카운터 단일 row에서 충돌하던 구조와, 카운터 갱신을 없애고 좌석 행만 잠그는 구조의 3회 반복 측정 비교 도식",
       caption:
-        "충돌 지점은 좌석 row가 아니라 모든 예약이 함께 감소시키는 잔여석 카운터 row",
+        "변경 전 / 후 — 공유 잔여석 카운터 한 줄의 경합을 좌석 단위 잠금으로 제거",
     },
     cause: [
-      "좌석이 서로 달라 충돌이 없어야 하는 조건인데 낙관적 락만 성공률 40%(20/50)로 하락",
+      "좌석이 서로 달라 충돌이 없어야 하는데 낙관적 락은 50건 중 42~44건만 성공하고 p95도 1,476ms까지 상승",
       "원인은 좌석 row가 아니라 모든 예약이 함께 감소시키는 잔여석 카운터 단일 row",
-      "서로 다른 좌석을 사도 이 카운터 한 줄은 같이 고치게 되고, 낙관적 락이 그 충돌을 잡아 나머지를 되돌림",
+      "서로 다른 좌석을 사도 이 카운터 한 줄을 같이 고치게 되어 버전 충돌과 재시도가 몰림",
     ],
     approach: [
-      "50 VU가 서로 다른 좌석 50개를 예매하는 시나리오를 전략만 바꿔 돌려 낙관적 락에서만 재현되는 것을 확인하고, 충돌 대상을 좌석에서 잔여석 카운터 한 줄로 좁힘",
-      "retry 한도를 올리면 성공률이 회복되는 대신 p95와 DB 부하가 함께 상승하는 트레이드오프 확인",
-      '"충돌이 드물면 낙관적 락" 규칙이 공유 카운터가 있는 모델에서 뒤집힌다는 결론을 측정 문서에 기록',
+      "50 VU가 서로 다른 좌석 50개를 예매하는 시나리오에서 카운터 갱신 3종과 좌석 단위 잠금을 같은 조건으로 3회 비교",
+      "측정 중 낙관적 락이 재시도 한도를 소진하면 500 오류를 내던 버그를 찾아 409 충돌 응답으로 수정",
+      "예약 트랜잭션에서 공유 잔여석 카운터 갱신을 없애고 각 좌석 행만 잠그도록 구조 변경",
     ],
     result: [
-      "서로 다른 좌석 50건 예약 성공률 비관 100%(50/50) vs 낙관 40%(20/50) — 같이 고치는 한 줄이 있으면 낙관적 락이 비싸다",
-      "40%가 낙관적 락의 고정된 성질이 아니라 구현이 선택한 retry 한도에 종속된 값임을 함께 기록",
-      "p95는 비관 95ms · Redis 126ms · 낙관 215ms로 재시도 비용이 응답 시간에 반영됨을 확인",
+      "서로 다른 좌석 50건 예약이 낙관 42~44건 성공에서 좌석 단위 잠금 50건 성공으로 회복 — 경합 원인 제거 확인",
+      "예약 요청 p95 중앙값이 낙관 1,476ms에서 비관 427ms · 분산 634ms를 거쳐 좌석 단위 잠금 346ms까지 단축",
+      "낙관적 락의 실패율과 지연은 retry 한도와 공유 카운터 모델에 달린 비용임을 3회 반복 측정으로 확인",
     ],
     metrics: [
       {
-        label: "분산 예약 성공률 (비관 vs 낙관)",
-        after: "100% vs 40%",
+        label: "서로 다른 좌석 50건 성공 (낙관 → 좌석 잠금)",
+        before: "42~44건",
+        after: "50건",
         evidence: "measured",
-        source: { label: "PERF_RESULT §4-B", href: CONCERT_PERF },
-        condition:
-          "50 VU · 서로 다른 좌석 50개 · 낙관은 제한된 retry 한도 기준",
+        source: {
+          label: "2026-11-30 재측정 · 3회 반복",
+          href: CONCERT_COUNTER_EVIDENCE,
+        },
+        condition: "50 VU · 서로 다른 좌석 50개 · 컨테이너 자원 제한 · 3회 반복",
       },
       {
-        label: "p95 (비관 / Redis / 낙관)",
-        after: "95 / 126 / 215ms",
+        label: "예약 요청 p95 중앙값 (낙관 → 좌석 잠금)",
+        before: "1,476ms",
+        after: "346ms",
         evidence: "measured",
-        source: { label: "PERF_RESULT §4-B", href: CONCERT_PERF },
-        condition: "동일 시나리오",
+        source: {
+          label: "2026-11-30 재측정 · 3회 반복",
+          href: CONCERT_COUNTER_EVIDENCE,
+        },
+        condition: "3회 범위 낙관 1,245~1,675ms → 좌석 잠금 224~412ms (비관 427ms · 분산 634ms)",
       },
     ],
   },
