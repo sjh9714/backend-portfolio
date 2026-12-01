@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ACCENT_THEMES } from "@/components/accent";
 import { CaseStudySection } from "@/components/case-study";
 import { ProjectJsonLd } from "@/components/json-ld";
-import { ServiceSection } from "@/components/service-section";
+import { ProductStorySection } from "@/components/product-story";
+import { RichText } from "@/components/rich-text";
 import { SiteHeader } from "@/components/site-header";
 import { caseStudiesFor } from "@/content/case-studies";
 import { getProject, projects } from "@/content/projects";
@@ -20,9 +22,8 @@ export async function generateMetadata({
   const project = getProject((await params).slug);
   if (!project) return {};
   return {
-    title: `${project.name} — 성진혁`,
-    description: project.domain,
-    // 감춘 프로젝트는 링크로 직접 건넬 때만 보면 된다. 색인까지 태우면 감춘 게 아니다.
+    title: `${project.name} | 성진혁`,
+    description: project.story.tagline.replace(/\*\*/g, ""),
     ...(project.hidden ? { robots: { index: false, follow: true } } : {}),
   };
 }
@@ -32,127 +33,196 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project) notFound();
 
   const studies = caseStudiesFor(project.slug);
+  const theme = ACCENT_THEMES[project.accent];
 
   return (
-    <>
+    <div className="min-h-screen">
       <ProjectJsonLd project={project} />
       <SiteHeader />
-      <main className="mx-auto max-w-4xl px-6 pb-24 pt-28">
+      <main className="mx-auto max-w-5xl px-6 pb-24 pt-12 sm:pt-16">
         <Link
           href="/#work"
-          className="label text-[var(--color-muted)] transition-colors hover:text-[var(--color-fg)]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-secondary)] transition-colors hover:text-[var(--color-fg)]"
         >
-          ← Projects
+          <span aria-hidden="true">←</span>
+          <span>모든 프로젝트</span>
         </Link>
 
         {/* ── 프로젝트 헤더 ── */}
-        <p className="label mt-10 text-[var(--color-muted)]">{project.domain}</p>
-        <h1 className="rise-move headline mt-3">{project.name}</h1>
-
-        <dl className="mt-8 grid gap-x-8 gap-y-3 border-t border-[var(--color-fg)] pt-5 text-sm sm:grid-cols-3">
-          <div>
-            <dt className="label text-[var(--color-muted)]">기간</dt>
-            <dd className="mt-1.5">{project.period}</dd>
-          </div>
-          <div>
-            <dt className="label text-[var(--color-muted)]">역할</dt>
-            <dd className="mt-1.5">{project.role}</dd>
-          </div>
-          <div>
-            <dt className="label text-[var(--color-muted)]">참여 인력</dt>
-            <dd className="mt-1.5">{project.team ?? "개인 프로젝트"}</dd>
-          </div>
-        </dl>
-
-        <div className="mt-6 flex flex-wrap gap-x-4 gap-y-1.5">
-          {project.stack.map((s) => (
-            <span key={s} className="font-mono text-xs text-[var(--color-muted)]">
-              {s}
+        <header className="mt-8">
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-semibold ${theme.badgeBg} ${theme.badgeText}`}
+            >
+              {project.domain}
             </span>
-          ))}
+            {project.award && (
+              <span className="rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1 text-xs font-semibold text-[var(--color-secondary)]">
+                {project.award}
+              </span>
+            )}
+          </div>
+
+          <h1 className="display-title mt-5 text-[var(--color-fg)]">{project.name}</h1>
+          <p className="mt-4 max-w-[62ch] text-base leading-[1.8] text-[var(--color-secondary)] sm:text-lg">
+            <RichText text={project.story.tagline} />
+          </p>
+
+          <dl className="mt-8 grid gap-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5 text-sm sm:grid-cols-3">
+            <div>
+              <dt className="text-xs font-semibold text-[var(--color-muted)]">기간</dt>
+              <dd className="mt-1 font-semibold text-[var(--color-fg)]">{project.period}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold text-[var(--color-muted)]">역할</dt>
+              <dd className="mt-1 font-semibold text-[var(--color-fg)]">{project.role}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold text-[var(--color-muted)]">참여 인력</dt>
+              <dd className="mt-1 font-semibold text-[var(--color-fg)]">
+                {project.team ?? "개인 프로젝트"}
+              </dd>
+            </div>
+          </dl>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap gap-1.5">
+              {project.stack.map((s) => (
+                <span
+                  key={s}
+                  className="rounded-lg border border-[var(--color-line)] bg-white px-2.5 py-1 font-mono text-xs text-[var(--color-secondary)]"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={project.links.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-fg)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2b3340]"
+              >
+                <span>GitHub 코드 보기</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              {project.links.extra?.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-line-strong)] bg-white px-4 py-2 text-xs font-semibold text-[var(--color-fg)] transition-colors hover:border-[var(--color-fg)]"
+                >
+                  <span>{link.label}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </header>
+
+        {/* ── 01~03. 프로젝트 소개 · 실제 제품 화면 · 전체 구조 ── */}
+        <div className="mt-16">
+          <ProductStorySection project={project} />
         </div>
 
-        <a
-          href={project.links.github}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-6 inline-block border-b border-[var(--color-fg)] pb-1 text-sm font-medium transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-        >
-          GitHub에서 코드 보기 ↗
-        </a>
-
-        {/* ── 무슨 서비스인가 (자료 p.9 "서비스: 프로젝트에 대한 개요") ── */}
-        <ServiceSection service={project.service} />
-
-        {/* ── 요약: 이력서에 한 줄로 들어가는 문장들 ── */}
-        <section aria-label="요약" className="mt-16">
-          <h2 className="label text-[var(--color-muted)]">요약</h2>
-          <ul className="mt-5 space-y-3">
-            {project.summary.map((line) => (
-              <li key={line.slice(0, 24)} className="flex gap-3 leading-[1.7]">
-                <span aria-hidden="true" className="text-[var(--color-muted)]">
-                  ·
-                </span>
-                <span className="max-w-[62ch]">{line}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* ── 문제 해결 상세 ── */}
+        {/* ── 04. 과제 해결 ── */}
         {studies.length > 0 && (
-          <section aria-label="문제 해결" className="mt-24 space-y-24">
-            {studies.map((study, i) => (
-              <CaseStudySection key={study.id} study={study} index={i} />
-            ))}
+          <section aria-label="문제 해결" className="mt-20 border-t border-[var(--color-line)] pt-14">
+            <p className={`text-sm font-bold ${theme.text}`}>04 과제 해결</p>
+            <h2 className="card-title mt-2 text-[var(--color-fg)]">핵심 문제와 검증</h2>
+
+            <div className="mt-10 space-y-10">
+              {studies.map((study, i) => (
+                <CaseStudySection key={study.id} study={study} index={i} accent={project.accent} />
+              ))}
+            </div>
           </section>
         )}
 
-        {/* ── 구현 기능 (자료 p.9 "단순히 구현") ── */}
-        <section aria-label="구현 기능" className="mt-24">
-          <h2 className="label text-[var(--color-muted)]">구현 기능</h2>
-          <p className="mt-3 max-w-[62ch] text-sm text-[var(--color-muted)]">
-            위 문제 해결 외에, 서비스가 돌아가기 위해 구현한 것들입니다.
-          </p>
-          <ul className="mt-5 space-y-3">
-            {project.features.map((line) => (
-              <li key={line.slice(0, 24)} className="flex gap-3 leading-[1.7]">
-                <span aria-hidden="true" className="text-[var(--color-muted)]">
-                  ·
-                </span>
-                <span className="max-w-[62ch]">{line}</span>
+        {/* ── 05. 구현 기능 (카드 그리드 격상 + 실행 블록 분리) ── */}
+        <section aria-label="구현 기능" className="mt-20 border-t border-[var(--color-line)] pt-14">
+          <p className={`text-sm font-bold ${theme.text}`}>05 구현 기능</p>
+          <h2 className="card-title mt-2 text-[var(--color-fg)]">주요 기능과 실행</h2>
+
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {project.features.map((line, idx) => (
+              <li
+                key={line.slice(0, 24)}
+                className="flex flex-col justify-between rounded-2xl border border-[var(--color-line)] bg-white p-6 shadow-[0_2px_10px_rgba(25,31,40,0.03)]"
+              >
+                <div>
+                  <span
+                    className={`inline-block rounded-lg px-2.5 py-1 font-mono text-xs font-bold ${theme.badgeBg} ${theme.badgeText}`}
+                  >
+                    FEATURE {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <p className="mt-4 text-[15px] leading-[1.78] text-[var(--color-secondary)]">
+                    <RichText text={line} />
+                  </p>
+                </div>
               </li>
             ))}
           </ul>
+
+          {project.service.demo && (
+            <div className="mt-8 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6">
+              <div className="grid gap-6 sm:grid-cols-2">
+                <div>
+                  <p className="text-xs font-bold text-[var(--color-fg)]">로컬 실행</p>
+                  <code className="mt-2.5 block whitespace-pre-wrap break-words rounded-xl bg-[#191F28] px-4 py-3 font-mono text-xs text-[#F2F4F6]">
+                    {project.service.demo.run}
+                  </code>
+                  <p className="mt-2 font-mono text-xs text-[var(--color-muted)]">
+                    → {project.service.demo.url}
+                  </p>
+                </div>
+
+                {project.service.demo.provenBy && (
+                  <div>
+                    <p className="text-xs font-bold text-[var(--color-fg)]">동작 검증</p>
+                    <ul className="mt-2.5 space-y-2 text-sm leading-relaxed text-[var(--color-secondary)]">
+                      {project.service.demo.provenBy.map((line) => (
+                        <li key={line.slice(0, 24)} className="flex gap-2">
+                          <span aria-hidden="true" className={`font-bold ${theme.text}`}>
+                            ·
+                          </span>
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </section>
 
-        {/*
-          주장의 범위는 한 곳에만 둔다.
-          예전에는 「읽을 때 주의할 것」이 강조 상자로 하나 더 있었는데, 하는 일이 같았다 —
-          둘 다 "이 수치를 어디까지 믿을 수 있나"다. 게다가 강조가 면책 문구에 붙어 페이지
-          아래쪽에서 가장 눈에 띄는 게 주의사항이 됐다. 문장은 그대로 두고 자리만 합쳤다.
-        */}
-        <aside
+        {/* ── 측정 · 협업 기준 (컴팩트 각주) ── */}
+        <footer
           aria-label="주장 범위"
-          className="mt-24 border-t border-[var(--color-line)] pt-5 text-sm text-[var(--color-muted)]"
+          className="mt-16 border-t border-[var(--color-line)] pt-6 text-xs leading-[1.75] text-[var(--color-muted)]"
         >
-          <h2 className="label">주장하지 않는 것</h2>
-          <div className="mt-3 max-w-[68ch] space-y-3 leading-[1.8]">
-            {project.claimBoundary.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+          <p className="font-semibold text-[var(--color-secondary)]">측정 · 협업 기준</p>
+          <ul className="mt-2 space-y-1">
+            {project.claimBoundary.map((line) => (
+              <li key={line.slice(0, 24)}>· {line}</li>
             ))}
-          </div>
-        </aside>
+          </ul>
+        </footer>
 
-        <div className="mt-16">
+        <div className="mt-14">
           <Link
             href="/#work"
-            className="label text-[var(--color-muted)] transition-colors hover:text-[var(--color-fg)]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-secondary)] transition-colors hover:text-[var(--color-fg)]"
           >
-            ← Projects
+            <span aria-hidden="true">←</span>
+            <span>모든 프로젝트로 돌아가기</span>
           </Link>
         </div>
       </main>
-    </>
+    </div>
   );
 }

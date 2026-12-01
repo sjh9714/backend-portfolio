@@ -11,16 +11,26 @@ export const PLACEHOLDERS: Record<string, string> = {
     "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAgCdASoUAAwAPt1cpkyopSOiMAgBEBuJaQAAetCIAAD+8P3IASHRQRNgAAAA",
   "/screens/concert-seats":
     "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAABwAwCdASoUAAwAPt0+s1SooiWjmAEQG4lpAABc6KtGkQDiHtAA/u/Hpdq/5Uk7Cr8W+4xQAAA=",
+  "/screens/eta-arrival":
+    "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBQCdASoUACsAPt1eqE2opSQiMBqoARAbiWMAxgQ6fXLbf4sYdRn/1Am5xzvQT4tyYAD+9wKbHeirhuCZ+5A3ihiOs15IgBeKcAvcr5VbbJem0XlpXaMhNAeAqxpcpURuVaeYEzoxxfAA",
   "/screens/eta-map":
     "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoUACsAPtlcpUyoJaOiNVgIAQAbCWcA0bweNRomNprm4ECVpGlAAP7wqUvqAHhhFdn5ukd9YN68rzKuHLXfnOwUeEaTAazm+gPUfjJ8CLOHK905ktH4b/QY6gAAAA==",
+  "/screens/eta-preferences":
+    "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQBACdASoUACsAPt1kq04opaQiKqoBEBuJQBibB0+sbY8ZaaY3P4R4CpqrQNAA/vc83KeNcXnV9L5NQcXAedlBjPabZAfIh3paio/QtBUVMmmOaUneraLWRW51ZL/MKV29it8Xkw8p56xdU2OlsCl6SqjDs094wAA=",
+  "/screens/eta-profile":
+    "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBACdASoUACsAPt1mp04opiOiMBVYARAbiUAZVoXNomx5Vg8yavbIqzYuAAAA/vPGpm1i+rmbSVU5i7Q+mG3IieVfuaLdPhktpIH6O1Omwnq92ljXFTm9E3p3/KVm5LjjeZWi32+MDz62ZQ5vtcq7Mmiq1L0OiDiGKNAAAAA=",
   "/screens/eta-routes":
     "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABQAwCdASoUACsAPt1mqVEopTEjpWsyIBuJaQDSrBDGnig0AAD+8NMqzQvWcA4hlyYBgRvnMQUZ77LKrIHUYQAA",
+  "/screens/finmate-diary":
+    "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBgCdASoUACsAPt1gqU+opSOiMBVYARAbiWUAw3AsJ/V248w1IL1zFUw/FuqVfyqNfVSgTeQcHhygAP708CxXQBmk4iHIW/twTnaLPNLT4U2+y7LZ5XZ3lk9DZNoI7Sue3MkKTYmaJy18xLid1gEx2LispEJegIiMStgSXXOPfACNu8AZfh/8G8nltIEFCPUSCwztB/wizgbEsRTry+AA",
   "/screens/finmate-feed":
     "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADQBQCdASoUACsAPsVSoEynpSMiurmYAPAYiWUAzfxdbsYHj25lWh7rtLGLR7GFic39vQYR10M2AP73+3drdbuyme2Zr+EjvVk081vYiRzo9RKogxkw8IRffA8bylS/BLAYJGdS2ceA/rkpXOCQqWdCJmJ54tM4WuCq/ybVINO2/gVDmg0RZz8x0cmdmrM1ugAAAA==",
+  "/screens/finmate-insights":
+    "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAwAwCdASoUACsAPt1iq1EopSOiqrgIARAbiWkAAClRzZYAAP7w4lg+/IOhrcZMMwlZoq4tC8JnsFE851EXAAAA",
+  "/screens/finmate-missions":
+    "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABwBACdASoUACsAPt1cpkyopSOiMAgBEBuJZwDOOCHhTPDQxt/rux2/6SrUBAD+8fNUzFRiN6clUrmU4GB9jGJYHLReKhTrlnV4dDydsf6BAAAA",
   "/screens/finmate-my":
     "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQBACdASoUACsAPt1iokyoqiMiMBqqqUAbiWcAzBw96NY7SzImdLyf4sNXbjgA/vJPl+NA4vOLDCaSbJCNGveWRW+AMOo8X6cYkhkGZCh70dXlOGHSfNwA",
-  "/images/billing":
-    "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwBACdASoUABAAPt1ap0yopSOiMAgBEBuJZQBCAAE187HAki4N8t50paAA/qlDZxbdV02Y2yClTgS0qFHeNDxesovljrL8ZWBIMh2H9ayTvOO5YOHtKML3FUAAAA==",
   "/images/card-chat":
     "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAgCdASoUABAAPt1cpkyopSOiMAgBEBuJaQAAe/QAAP7wyBCmjvYGF/IS8AAA",
   "/images/card-concert":

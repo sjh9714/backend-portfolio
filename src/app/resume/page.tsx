@@ -1,136 +1,281 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { profile } from "@/content/profile";
 import { resume } from "@/content/resume";
 
 export const metadata: Metadata = {
-  title: "이력서 — 성진혁",
-  description: "신입 백엔드 개발자 성진혁의 이력서 — 동시성·정합성·실시간 처리를 수치로 증명",
+  title: "이력서 | 성진혁",
+  description:
+    "Product Engineer · Backend Developer 성진혁의 이력서 (핵심 기술 역량 · 오픈소스 · 활동 타임라인 · 프로젝트 요약)",
 };
 
 export default function ResumePage() {
   return (
-    <>
+    <div className="min-h-screen bg-[var(--color-surface)] print:bg-white">
       <div className="print:hidden">
         <SiteHeader />
       </div>
-      <main className="resume mx-auto max-w-3xl px-5 pb-24 pt-28 print:max-w-none print:px-0 print:pb-0 print:pt-0">
-        <header className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="text-4xl font-medium tracking-tight print:text-3xl">{profile.name}</h1>
-            <p className="mt-2 text-[var(--color-muted)]">
-              {profile.role} · {profile.tagline}
+
+      <main className="resume mx-auto max-w-[820px] px-5 pb-20 pt-8 sm:px-6 sm:pt-12 print:max-w-none print:px-0 print:pb-0 print:pt-0">
+        {/* 상단 액션 바 (웹 전용) */}
+        <div className="mb-6 flex items-center justify-between gap-4 print:hidden">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-secondary)] transition-colors hover:text-[var(--color-fg)]"
+          >
+            <span aria-hidden="true">←</span>
+            <span>포트폴리오</span>
+          </Link>
+
+          <a
+            href={resume.pdfPath}
+            download
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--color-fg)] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#2b3340]"
+          >
+            <span>PDF 다운로드</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        {/* Read.cv 미니멀 타임라인 시트 */}
+        <article className="rounded-3xl border border-[var(--color-line)] bg-white px-7 py-10 shadow-[0_8px_32px_-20px_rgba(25,31,40,0.12)] sm:px-12 sm:py-12 print:rounded-none print:border-0 print:p-0 print:shadow-none">
+          {/* ── 헤더 ── */}
+          <header className="border-b border-[var(--color-line)] pb-7 print:pb-5">
+            <h1 className="text-3xl font-bold tracking-tight text-[var(--color-fg)] sm:text-[34px] print:text-3xl">
+              {profile.name}
+            </h1>
+            <p className="mt-1.5 text-[15px] font-semibold text-[var(--color-muted)]">
+              {profile.role}
             </p>
-          </div>
-          {/*
-            연락처 링크는 inline-block + 세로 여백으로 24px을 채운다.
-            글자만 감싸면 높이가 14px이라 손가락으로 정확히 누르기 어렵다(WCAG 2.2 목표 크기).
-            인쇄본은 누를 일이 없으므로 여백을 되돌려 머리글이 늘어지지 않게 한다.
-          */}
-          <div className="text-right font-mono text-xs leading-relaxed text-[var(--color-muted)]">
-            <p>
+
+            <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-xs font-semibold">
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-block py-1.5 hover:underline print:py-0"
+                className="rounded-full bg-[var(--color-surface-alt)] px-3 py-1.5 text-[var(--color-fg)] transition-colors hover:bg-[var(--color-line)] print:bg-transparent print:p-0"
               >
                 {profile.email}
               </a>
-            </p>
-            <p>
-              <a href={profile.github} className="inline-block py-1.5 hover:underline print:py-0">
-                github.com/sjh9714
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full bg-[var(--color-surface-alt)] px-3 py-1.5 text-[var(--color-fg)] transition-colors hover:bg-[var(--color-line)] print:bg-transparent print:p-0"
+              >
+                github.com/sjh9714 ↗
               </a>
-            </p>
-            <p>
-              <a href={profile.siteUrl} className="inline-block py-1.5 hover:underline print:py-0">
-                포트폴리오 사이트
+              <a
+                href={profile.blog}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full bg-[var(--color-surface-alt)] px-3 py-1.5 text-[var(--color-fg)] transition-colors hover:bg-[var(--color-line)] print:bg-transparent print:p-0"
+              >
+                sjh9714.tistory.com ↗
               </a>
-            </p>
-          </div>
-        </header>
+              <a
+                href={profile.siteUrl}
+                className="rounded-full bg-[var(--color-surface-alt)] px-3 py-1.5 text-[var(--color-fg)] transition-colors hover:bg-[var(--color-line)] print:bg-transparent print:p-0"
+              >
+                sjh9714.vercel.app
+              </a>
+            </div>
+          </header>
 
-        <a
-          href={resume.pdfPath}
-          download
-          className="mt-6 inline-block bg-[var(--color-fg)] px-5 py-2.5 text-sm font-medium text-[var(--color-bg)] transition-colors hover:bg-[var(--color-accent)] print:hidden"
-        >
-          PDF 다운로드
-        </a>
-
-        <section aria-labelledby="resume-intro" className="mt-10">
-          <h2 id="resume-intro" className="resume-h2">
-            소개
-          </h2>
-          {resume.intro.map((p) => (
-            <p
-              key={p.slice(0, 16)}
-              className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]"
+          {/* ── 01. 소개 ── */}
+          <section aria-labelledby="resume-intro" className="mt-8 print:mt-6">
+            <h2
+              id="resume-intro"
+              className="text-xs font-bold tracking-wide text-[var(--color-accent)]"
             >
-              {p}
-            </p>
-          ))}
-        </section>
+              소개
+            </h2>
+            <div className="mt-3 space-y-1.5 text-[15px] leading-[1.78] text-[var(--color-secondary)] print:text-[13.5px]">
+              {resume.intro.map((line) => (
+                <p key={line.slice(0, 16)}>{line}</p>
+              ))}
+            </div>
+          </section>
 
-        <section aria-labelledby="resume-projects" className="mt-10">
-          <h2 id="resume-projects" className="resume-h2">
-            프로젝트
-          </h2>
-          <div className="mt-4 space-y-8">
-            {resume.projects.map((p) => (
-              <article key={p.name} className="break-inside-avoid">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <h3 className="font-semibold">{p.name}</h3>
-                  {/* break-keep: 한글은 기본값이 아무 글자에서나 끊겨서 "4명"이 갈라졌다 */}
-                  <span className="break-keep font-mono text-xs text-[var(--color-muted)]">
-                    {p.period} · {p.headcount}
-                  </span>
+          {/* ── 02. 할 수 있는 일 · 기술 역량 ── */}
+          <section aria-labelledby="resume-skills" className="mt-9 print:mt-7">
+            <h2
+              id="resume-skills"
+              className="text-xs font-bold tracking-wide text-[var(--color-accent)]"
+            >
+              할 수 있는 일 · 기술 역량
+            </h2>
+            <div className="mt-4 divide-y divide-[var(--color-line)]">
+              {resume.skills.map((skill) => (
+                <div
+                  key={skill.area}
+                  className="break-inside-avoid grid gap-1.5 py-3.5 first:pt-0 last:pb-0 sm:grid-cols-[8.5rem_1fr] sm:gap-5 print:py-2.5"
+                >
+                  <p className="text-sm font-bold text-[var(--color-fg)]">{skill.area}</p>
+                  <div>
+                    <p className="text-[14.5px] leading-[1.68] text-[var(--color-secondary)] print:text-[13px]">
+                      {skill.description}
+                    </p>
+                    <p className="mt-1 font-mono text-xs text-[var(--color-muted)]">{skill.stack}</p>
+                  </div>
                 </div>
-                <p className="mt-1 text-sm text-[var(--color-muted)]">
-                  {p.summary} · {p.role}
-                </p>
-                <p className="mt-1 font-mono text-[11px] text-[var(--color-muted)]">{p.stack}</p>
-                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
-                  {p.bullets.map((b) => (
-                    <li key={b.slice(0, 24)}>{b}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
 
-        <section aria-labelledby="resume-activities" className="mt-10">
-          <h2 id="resume-activities" className="resume-h2">
-            활동
-          </h2>
-          <ul className="mt-3 space-y-2 text-sm">
-            {resume.activities.map((a) => (
-              <li key={a.name}>
-                <span className="font-semibold">{a.name}</span>
-                <span className="text-[var(--color-muted)]"> — {a.detail}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+          {/* ── 03. 오픈소스 & 공개 도구 ── */}
+          <section aria-labelledby="resume-oss" className="mt-9 print:mt-7">
+            <h2
+              id="resume-oss"
+              className="text-xs font-bold tracking-wide text-[var(--color-accent)]"
+            >
+              오픈소스 &amp; 공개 도구
+            </h2>
+            <ul className="mt-4 space-y-4 print:space-y-3">
+              {resume.openSource.map((item) => (
+                <li
+                  key={item.title}
+                  className="break-inside-avoid grid gap-1 sm:grid-cols-[7.75rem_1fr] sm:gap-5"
+                >
+                  <span className="font-mono text-xs font-medium text-[var(--color-muted)] tabular-nums sm:pt-0.5">
+                    {item.period}
+                  </span>
+                  <div>
+                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                      <h3 className="text-[15px] font-bold text-[var(--color-fg)] print:text-sm">
+                        {item.title}
+                      </h3>
+                      {item.href && item.linkLabel && (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-xs font-semibold text-[var(--color-accent)] hover:underline print:hidden"
+                        >
+                          {item.linkLabel}
+                        </a>
+                      )}
+                    </div>
+                    <p className="mt-1 text-[14px] leading-[1.66] text-[var(--color-secondary)] print:text-[13px]">
+                      {item.detail}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-        {/* 학력은 맨 아래다. 신입이라도 이력서에서 먼저 읽히는 건 만든 것이지 다닌 곳이 아니다. */}
-        <section aria-labelledby="resume-education" className="mt-10">
-          <h2 id="resume-education" className="resume-h2">
-            학력
-          </h2>
-          <ul className="mt-3 space-y-2 text-sm">
-            {resume.education.map((e) => (
-              <li key={e.school}>
-                <span className="font-semibold">{e.school}</span>
-                <span className="text-[var(--color-muted)]">
-                  {" "}
-                  {e.major} · {e.period}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
+          {/* ── 04. 활동 · 해커톤 · 교육 ── */}
+          <section aria-labelledby="resume-activities" className="mt-9 print:mt-7">
+            <h2
+              id="resume-activities"
+              className="text-xs font-bold tracking-wide text-[var(--color-accent)]"
+            >
+              활동 · 해커톤 · 교육
+            </h2>
+            <ul className="mt-4 space-y-4 print:space-y-2.5">
+              {resume.activities.map((item) => (
+                <li
+                  key={item.title}
+                  className="break-inside-avoid grid gap-1 sm:grid-cols-[7.75rem_1fr] sm:gap-5"
+                >
+                  <span className="font-mono text-xs font-medium text-[var(--color-muted)] tabular-nums sm:pt-0.5">
+                    {item.period}
+                  </span>
+                  <div>
+                    <h3 className="text-[15px] font-bold text-[var(--color-fg)] print:text-sm">
+                      {item.title}
+                    </h3>
+                    <p className="mt-0.5 text-[14px] leading-[1.64] text-[var(--color-secondary)] print:text-[13px]">
+                      {item.detail}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* ── 05. 주요 프로젝트 요약 (포트폴리오 상세로 연결) ── */}
+          <section aria-labelledby="resume-projects" className="mt-9 print:mt-7">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2
+                id="resume-projects"
+                className="text-xs font-bold tracking-wide text-[var(--color-accent)]"
+              >
+                주요 프로젝트 요약
+              </h2>
+              <span className="text-xs text-[var(--color-muted)] print:hidden">
+                화면 · 구조 · 실험 상세는 각 페이지에 정리
+              </span>
+            </div>
+
+            <ul className="mt-4 space-y-4 print:space-y-3">
+              {resume.projects.map((p) => (
+                <li
+                  key={p.slug}
+                  className="break-inside-avoid grid gap-1 sm:grid-cols-[7.75rem_1fr] sm:gap-5"
+                >
+                  <span className="font-mono text-xs font-medium text-[var(--color-muted)] tabular-nums sm:pt-0.5">
+                    {p.period}
+                  </span>
+                  <div>
+                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                      <h3 className="text-[15px] font-bold text-[var(--color-fg)] print:text-sm">
+                        {p.name}
+                      </h3>
+                      <span className="text-xs font-medium text-[var(--color-muted)]">{p.role}</span>
+                      <Link
+                        href={`/projects/${p.slug}`}
+                        className="text-xs font-semibold text-[var(--color-accent)] hover:underline print:hidden"
+                      >
+                        상세 보기 ↗
+                      </Link>
+                    </div>
+                    <p className="mt-0.5 text-[14px] leading-[1.64] text-[var(--color-secondary)] print:text-[13px]">
+                      {p.summary}
+                    </p>
+                    <p className="mt-1.5 inline-block rounded-md bg-[var(--color-surface-alt)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--color-fg)] print:bg-transparent print:px-0">
+                      {p.metric}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* ── 06. 학력 ── */}
+          <section
+            aria-labelledby="resume-education"
+            className="mt-9 border-t border-[var(--color-line)] pt-7 print:mt-7 print:pt-5"
+          >
+            <h2
+              id="resume-education"
+              className="text-xs font-bold tracking-wide text-[var(--color-accent)]"
+            >
+              학력
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {resume.education.map((e) => (
+                <li
+                  key={e.school}
+                  className="grid gap-1 sm:grid-cols-[7.75rem_1fr] sm:gap-5"
+                >
+                  <span className="font-mono text-xs font-medium text-[var(--color-muted)] tabular-nums sm:pt-0.5">
+                    2021.03 ~ 28.03
+                  </span>
+                  <div>
+                    <span className="text-[15px] font-bold text-[var(--color-fg)] print:text-sm">
+                      {e.school}
+                    </span>
+                    <span className="ml-2 text-sm text-[var(--color-secondary)]">
+                      {e.major} (졸업 예정)
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </article>
       </main>
-    </>
+    </div>
   );
 }

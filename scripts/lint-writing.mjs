@@ -33,11 +33,17 @@ const texts = new Map(files.map((f) => [f, readFileSync(f, "utf8")]));
  * case-studies.ts는 한 파일에 여러 프로젝트가 들어 있어서, 어느 프로젝트의 문장인지는
  * 위치로만 알 수 있다(바로 앞의 projectSlug).
  */
+function stripBold(s) {
+  return s.replace(/\*\*([^*]+)\*\*/g, "$1");
+}
+
 function stringsIn(text, fieldPat) {
   const out = [];
   for (const m of text.matchAll(fieldPat)) {
     const base = m.index + m[0].indexOf(m[1]);
-    for (const s of m[1].matchAll(/"((?:[^"\\]|\\.)+)"/g)) out.push({ s: s[1], at: base + s.index });
+    for (const s of m[1].matchAll(/"((?:[^"\\]|\\.)+)"/g)) {
+      out.push({ s: stripBold(s[1]), at: base + s.index });
+    }
   }
   return out;
 }
@@ -46,6 +52,7 @@ function stringsIn(text, fieldPat) {
 // register: "polite"(습니다체 전수) | "nominal"(개조식, — 뒤 강조절만 평서) | "free"(캡션·증명 서술)
 const LAYERS = {
   what: { pat: /\n {4}what: \[([\s\S]*?)\n {4}\]/g, register: "polite" },
+  problemSummary: { pat: /\n {4}problemSummary: \[([\s\S]*?)\n {4}\]/g, register: "polite" },
   claimBoundary: { pat: /\n {2}claimBoundary: \[([\s\S]*?)\n {2}\]/g, register: "polite" },
   summary: { pat: /\n {2}summary: \[([\s\S]*?)\n {2}\]/g, register: "nominal" },
   features: { pat: /\n {2}features: \[([\s\S]*?)\n {2}\]/g, register: "nominal" },
@@ -168,12 +175,12 @@ for (const [name, { register }] of Object.entries(LAYERS)) {
   }
 }
 
-// 2. 문체 — 개조식 층: '~다' 종결은 대시(—) 포함 불릿에서만
+// 2. 문체 — 개조식 층: '~다' 평서 종결 금지
 for (const [name, { register }] of Object.entries(LAYERS)) {
   if (register !== "nominal") continue;
   for (const { file, s } of layerStrings[name]) {
-    if (/다$/.test(stripTail(s)) && !s.includes("—")) {
-      fail("문체·대시강조", file, `${name}: 대시 없는 평서 종결 — "…${s.slice(-30)}"`);
+    if (/다$/.test(stripTail(s))) {
+      fail("문체·개조식", file, `${name}: 평서 종결 금지 — "…${s.slice(-30)}"`);
     }
   }
 }
@@ -189,11 +196,12 @@ for (const name of Object.keys(layerStrings)) {
   }
 }
 
-// 4. 표기 — 화살표 공백, VU 붙여쓰기
+// 4. 표기 — 화살표 공백, VU 붙여쓰기, em/en dash 금지
 for (const name of Object.keys(layerStrings)) {
   for (const { file, s } of layerStrings[name]) {
     if (/\S→|→\S/.test(s)) fail("표기·화살표", file, `${name}: → 앞뒤 공백 — "${s.slice(0, 40)}…"`);
     if (/\d+VU/.test(s)) fail("표기·VU", file, `${name}: N VU로 띄어 쓴다 — "${s.slice(0, 40)}…"`);
+    if (/[—–]/.test(s)) fail("표기·대시금지", file, `${name}: em/en dash 금지 — "${s.slice(0, 48)}…"`);
   }
 }
 

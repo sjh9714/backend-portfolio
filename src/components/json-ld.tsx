@@ -18,7 +18,7 @@ export function HomeJsonLd() {
           {
             "@type": "Person",
             name: profile.name,
-            jobTitle: "Backend Developer",
+            jobTitle: profile.role,
             email: `mailto:${profile.email}`,
             url: profile.siteUrl,
             sameAs: [profile.github],
