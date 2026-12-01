@@ -253,6 +253,19 @@ test("realtime-chat — 재측정 수치를 싣고, 전후 비교의 범위를 �
   expect(body).toContain("비교할 수 없습니다");
 });
 
+test("finmate — 2026-10-02 대안 비교 수치를 싣고 폐기된 2026-08-07 수치를 싣지 않는다", async ({
+  page,
+}) => {
+  await page.goto("/projects/finmate");
+  const body = await page.locator("body").innerText();
+
+  expect(body).toContain("68.3ms");
+  expect(body).toContain("3.5ms");
+  expect(body).toContain("1.67MB");
+  expect(body).not.toContain("32.5ms");
+  expect(body).not.toContain("0.72ms");
+});
+
 test("이력서 — PDF 링크가 유효하다", async ({ page, request }) => {
   await page.goto("/resume");
   await expect(page.getByRole("heading", { name: "성진혁" })).toBeVisible();

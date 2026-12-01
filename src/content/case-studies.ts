@@ -52,9 +52,10 @@ const CHAT_SCHEMA =
  */
 const CHAT_REST_EVIDENCE =
   "https://github.com/sjh9714/realtime-chat/blob/2eb243985978dc73c02a25b0a408cb177f9c7fd0/docs/evidence/REST_ROOMLIST_REPEAT3_2026-08-06.md";
-/** 브랜치는 삭제될 수 있으므로 커밋 SHA로 고정한다. 환경·명령·실행 계획이 함께 들어 있다. */
-const FINMATE_PERF =
-  "https://github.com/gaga-studio/finmate-api/blob/169c037a759b1172006bc50e222c498512265bd4/docs/PERF_RESULT.md";
+/** 2026-10-02 동일한 평균 정의의 또래 비교 조회 대안 비교. 커밋 SHA로 고정한다. */
+const FINMATE_SHA = "7a7ef49db77a86532a3017e30427ed888f9e71a5";
+const FINMATE_PERF = `https://github.com/gaga-studio/finmate-api/blob/${FINMATE_SHA}/docs/PERF_RESULT.md`;
+const FINMATE_SAMPLES = `https://github.com/gaga-studio/finmate-api/blob/${FINMATE_SHA}/docs/evidence/2026-10-02/peer-comparison/samples.csv`;
 
 /**
  * 2026-08-08에 접근성 조회를 병렬화하고 같은 스크립트로 전후를 잰 기록.
@@ -413,58 +414,58 @@ export const caseStudies: CaseStudy[] = [
     id: "peer-rollup",
     projectSlug: "finmate",
     domain: "청년 금융 · 인구 집계",
-    title: "또래 비교가 매번 88만 행을 세던 것을 미리 접어 32.5ms → 0.72ms",
+    title: "또래 비교 원장 집계를 사전 집계로 바꿔 p50 68.3ms → 3.5ms",
     figure: {
       src: "/diagrams/cs-peer-rollup.svg",
-      alt: "변경 전 원장 88만 7천 행을 순차 스캔하고 디스크 정렬까지 거치던 경로와, 변경 후 사람과 월 단위로 접어 둔 1만 4천 행 집계만 읽는 경로를 비교한 도식",
-      caption: "또래 비교 — 요청마다 다시 세기 vs 한 번 접어 두고 읽기",
+      alt: "변경 전 432,000행 원장을 직접 집계해 p50 68.3ms · p95 87.2ms가 걸리던 경로와, 사람과 월 단위로 1.67MB 사전 집계해 p50 3.5ms · p95 4.7ms로 줄인 경로를 비교한 도식",
+      caption: "또래 비교 — 요청마다 원장 직접 집계 vs 사람 × 월 사전 집계",
     },
     cause: [
-      "또래 비교는 소득대가 같은 사람 전부를 가로질러 집계하므로 한 달치가 105,484행",
-      "조건이 기간뿐이라 (persona_id, occurred_on) 인덱스의 선행 컬럼이 없어 Parallel Seq Scan",
-      "count(DISTINCT persona_id)가 정렬을 강요해 work_mem을 넘기고 디스크 정렬 2,496kB 발생",
+      "또래 비교는 2,000명(지출자 1,800명 + 무거래자 200명)의 6개월 원장 432,000행을 매 요청 소득대 4개별로 다시 집계",
+      "원장 직접 집계(DISTINCT)는 매 조회마다 정렬 · 집계 비용이 쌓여 로컬 JDBC 기준 p50 68.3ms · p95 87.2ms까지 지연",
+      "과거 2026-08-07 측정에는 정렬 누락과 모집단 불일치가 있어 동일한 평균 정의 아래 대안을 다시 비교할 필요 발생",
     ],
     approach: [
-      "고치기 전에 먼저 측정 — 개인 화면도 함께 재보니 p95 0.96ms로 문제가 아니었고, 예상과 달리 인구 집계만 비쌌음",
-      "싼 것부터 검증 — 쿼리 수정으로 디스크 정렬을 없애 28.0ms, 커버링 인덱스는 50MB를 쓰고 24.0ms에 그쳐 채택하지 않음",
-      "사람×월 사전 집계를 도입하되 원장을 유일한 진실로 두어 언제든 통째로 재생성 가능하게 설계",
+      "결정적 시드 2,000명 · 432,000행에서 무거래자 200명을 0원으로 포함한 동일 모집단 정의로 대안 네 가지를 각 40회 비교",
+      "사람별 선집계 쿼리 재작성(p50 37.0ms)과 커버링 인덱스(25.5MB · p50 9.8ms)를 같은 조건으로 측정해 저장 대비 효과를 대조",
+      "가장 작고 빠른 사람 × 월 사전 집계(1.67MB · 전체 재생성 351ms)를 채택하고 160회 응답의 인원수 · 원 단위 반올림 평균 일치 검증",
     ],
     result: [
-      "p50 32.5ms → 0.72ms, 읽는 버퍼 23,326 → 206 (2,000명 · 원장 887,002행 기준)",
-      "50명이 동시에 화면을 넘길 때 또래 비교 p95 25.39ms — 순차로 잰 0.72ms와는 다른 숫자다",
-      "사전 집계는 14,000행 1.9MB로 원장의 1.1%, 두 방식의 결과가 소득대 6개 그룹 전부 일치",
+      "또래 비교 JDBC 응답 p50 68.3ms → 3.5ms · p95 87.2ms → 4.7ms (실패 0/160 · 동일 모집단 검증)",
+      "커버링 인덱스(25.5MB · p50 9.8ms)보다 저장 공간은 약 15분의 1(1.67MB)이면서 응답은 더 빠른 선택 근거 확보",
+      "배치 적재 읽기 중심 전제와 실시간 거래 반영 시 트랜잭션 갱신 한계를 문서에 명시하고 원표본 CSV · 해시까지 저장소에 보존",
     ],
     metrics: [
       {
-        label: "또래 비교 p50 (단일 클라이언트 순차)",
-        before: "32.5ms",
-        after: "0.72ms",
-        delta: "45배",
+        label: "또래 비교 p50 (원장 직접 → 사전 집계)",
+        before: "68.3ms",
+        after: "3.5ms",
         evidence: "measured",
-        source: { label: "PERF_RESULT.md §3", href: FINMATE_PERF },
-        condition: "로컬 Testcontainers postgres:16 · 2,000명 887,002행 · 40회",
+        source: { label: "PERF_RESULT.md (2026-10-02)", href: FINMATE_PERF },
+        condition: "Testcontainers PostgreSQL 16.15 · 2,000명 432,000행 · 각 40회 · 단일 클라이언트",
       },
       {
-        label: "또래 비교 p95 (50명 동시)",
-        after: "25.39ms",
+        label: "또래 비교 p95 (원장 직접 → 사전 집계)",
+        before: "87.2ms",
+        after: "4.7ms",
         evidence: "measured",
-        source: { label: "PERF_RESULT.md §4", href: FINMATE_PERF },
-        condition:
-          "k6 50 VU · 30초 · 21,218요청 실패 0 · 화면 전환 전체를 도는 시나리오",
+        source: { label: "원표본 samples.csv (160회)", href: FINMATE_SAMPLES },
+        condition: "정렬 nearest-rank · 4개 대안 인원수 · 평균 일치 · 실패 0/160",
       },
       {
-        label: "읽는 버퍼",
-        before: "23,326",
-        after: "206",
+        label: "커버링 인덱스 대안 (미채택)",
+        before: "25.5MB · 9.8ms",
+        after: "1.67MB · 3.5ms",
         evidence: "measured",
-        source: { label: "EXPLAIN (ANALYZE, BUFFERS)", href: FINMATE_PERF },
+        source: { label: "PERF_RESULT.md (2026-10-02)", href: FINMATE_PERF },
+        condition: "재작성 쿼리 + 커버링 인덱스 대비 사전 집계 테이블 · 인덱스 합계 크기 비교",
       },
       {
-        label: "사전 집계 크기",
-        after: "1.9MB",
+        label: "사전 집계 전체 재생성",
+        after: "351ms",
         evidence: "measured",
-        source: { label: "PERF_RESULT.md §3-3", href: FINMATE_PERF },
-        condition: "원장 179MB 대비 1.1%",
+        source: { label: "PERF_RESULT.md (2026-10-02)", href: FINMATE_PERF },
+        condition: "로컬 단일 관측 · 원장 432,000행 전체 재집계",
       },
     ],
   },
