@@ -48,7 +48,7 @@ npx playwright test   # e2e 26개 (WCAG 2.1 AA 접근성 포함)
 
 GitHub Actions CI가 위 전체 검사와 모바일 Lighthouse 게이트(성능 90 이상 · 접근성 100)를 실행합니다.
 
-## 콘텐츠를 고칠 때
+## 콘텐츠 수정 절차
 
 1. `src/content/`의 해당 파일을 수정합니다.
 2. 수치를 추가하거나 변경하면 `docs/facts/` 대장에도 근거를 함께 기록합니다.
