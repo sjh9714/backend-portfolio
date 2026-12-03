@@ -1,0 +1,35 @@
+erDiagram
+  FINMATE_USER ||--o{ LEDGER_ENTRY : owns
+  PERSONA ||--o{ LEDGER_ENTRY : synthetic_population
+  PERSONA ||--o{ PERSONA_MONTH : monthly_rollup
+  FINMATE_USER ||--o{ MISSION : participates
+  FINMATE_USER ||--o{ POINT_LEDGER : earns_idempotent
+  PERSONA ||--o{ DIARY_ENTRY : one_per_day
+
+  FINMATE_USER {
+    bigint id PK
+    varchar email UK
+    bigint persona_id FK
+  }
+  PERSONA {
+    bigint id PK
+    varchar income_band
+  }
+  LEDGER_ENTRY {
+    bigint id PK
+    bigint persona_id FK
+    date tx_date
+    int amount
+    varchar category
+  }
+  PERSONA_MONTH {
+    bigint persona_id PK
+    char ym PK
+    bigint total_spent
+  }
+  DIARY_ENTRY {
+    bigint id PK
+    bigint persona_id UK
+    date entry_date UK
+    varchar status
+  }

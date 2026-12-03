@@ -241,7 +241,7 @@ export function ProductStorySection({ project }: { project: Project }) {
             <div className="mt-5 space-y-6">
               {story.domainDiagrams.map((diagram) => (
                 <figure key={diagram.src} className="m-0">
-                  <div className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-white shadow-[0_8px_28px_-20px_rgba(15,23,42,0.16)]">
+                  <div className="overflow-x-auto rounded-xl border border-[var(--color-line)] bg-white p-4 sm:p-6">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={diagram.src}
@@ -250,7 +250,7 @@ export function ProductStorySection({ project }: { project: Project }) {
                       height={diagram.height}
                       loading="lazy"
                       decoding="async"
-                      className="block h-auto w-full"
+                      className="mx-auto block h-auto max-h-[540px] w-auto max-w-full"
                     />
                   </div>
                   <figcaption className="mt-3 text-center text-xs leading-relaxed text-[var(--color-muted)] sm:text-sm">

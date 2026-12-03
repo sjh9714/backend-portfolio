@@ -132,11 +132,11 @@ export const realtimeChat: Project = {
     ],
     domainDiagrams: [
       {
-        src: "/diagrams/domain/realtime-chat-lifecycle.webp",
-        alt: "Realtime Chat 저장 후 전달 생명주기(ACCEPTED, KAFKA, DB COMMIT, PERSISTED)와 5초 단절 재연결 3단계 복구",
-        width: 2080,
-        height: 1370,
-        caption: "메시지 생명주기와 재연결 복구: DB 커밋 후 브로드캐스트 및 lastReceivedId 3단계 빈 구간 복구",
+        src: "/diagrams/domain/realtime-chat-lifecycle.svg",
+        alt: "Realtime Chat 저장 후 전달 시퀀스(Kafka 파티션, 단일 컨슈머 DB 커밋, Redis Pub/Sub 전파)와 5초 단절 재연결 커서 복구",
+        width: 1445,
+        height: 531,
+        caption: "메시지 생명주기와 재연결 복구: DB 커밋 후 브로드캐스트 및 lastMessageId 커서 빈 구간 복구",
       },
     ],
   },

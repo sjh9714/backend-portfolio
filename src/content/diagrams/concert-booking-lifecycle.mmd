@@ -1,0 +1,22 @@
+sequenceDiagram
+  actor User as 예매자
+  participant Queue as Redis SSE 대기열
+  participant API as Booking API
+  participant DB as PostgreSQL (좌석 행 · Outbox)
+  participant Kafka as Kafka 취소 컨슈머
+
+  User->>Queue: 대기열 진입
+  Queue-->>User: 5분 입장 토큰 발급
+  User->>API: 좌석 선점 (Idempotency-Key)
+  API->>DB: 좌석 행 잠금 (SELECT FOR UPDATE / @Version)
+  alt 정상 확보
+    DB-->>API: HOLD (5분) + 멱등 키 저장
+    API-->>User: 201 선점 완료 -> 결제 -> CONFIRMED
+  else 좌석 충돌 / 재시도
+    DB-->>API: 409 Conflict 또는 저장된 최초 응답 반환
+    API-->>User: 최신 좌석표 갱신 · 중복 0건
+  end
+  User->>API: 예약 취소
+  API->>DB: CANCELLED + Outbox 단일 트랜잭션 커밋
+  DB->>Kafka: 취소 이벤트 발행 (장애 시 Outbox 보존)
+  Kafka->>DB: 현재 예약 ID 소유권 일치 시에만 좌석 반환

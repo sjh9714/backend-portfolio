@@ -591,16 +591,9 @@ export function ArchitectureDiagram({
         </div>
       )}
 
-      {/* 도트 캔버스 + 곡선 SVG 커넥터 */}
-      <div className="overflow-hidden rounded-3xl border border-[var(--color-line)] bg-white">
-        <div
-          className="overflow-x-auto p-4 sm:p-6"
-          style={{
-            backgroundColor: "#fafbfc",
-            backgroundImage: "radial-gradient(#d8dee6 1px, transparent 1px)",
-            backgroundSize: "20px 20px",
-          }}
-        >
+      {/* 플랫 기술 캔버스 + 직선/곡선 SVG 커넥터 */}
+      <div className="overflow-hidden rounded-xl border border-[var(--color-line)] bg-white">
+        <div className="overflow-x-auto bg-white p-4 sm:p-6">
           <svg
             viewBox={config.viewBox}
             role="img"
@@ -640,17 +633,16 @@ export function ArchitectureDiagram({
                   y={z.y}
                   width={z.w}
                   height={z.h}
-                  rx="16"
-                  fill="#ffffff"
-                  fillOpacity="0.62"
-                  stroke="#e5e8eb"
-                  strokeDasharray="4 4"
+                  rx="6"
+                  fill="#fafbfc"
+                  stroke="#dcdee8"
+                  strokeWidth="1"
                 />
                 <text
-                  x={z.x + 16}
+                  x={z.x + 14}
                   y={z.y + 22}
-                  fill="#57606a"
-                  fontSize="11"
+                  fill="#5a5f6e"
+                  fontSize="10.5"
                   fontWeight="700"
                   fontFamily="ui-monospace,Menlo,monospace"
                 >
@@ -659,7 +651,7 @@ export function ArchitectureDiagram({
               </g>
             ))}
 
-            {/* 곡선 연결선 */}
+            {/* 연결선 */}
             {config.edges.map((edge) => {
               const isActive = activeFlow.edges.includes(edge.id);
               const animate = isActive && activeFlow.id !== "all";
@@ -669,8 +661,8 @@ export function ArchitectureDiagram({
                     d={edge.d}
                     fill="none"
                     stroke={isActive ? config.accentHex : "#cbd5e1"}
-                    strokeWidth={isActive ? 2.4 : 1.6}
-                    opacity={isActive ? 1 : 0.25}
+                    strokeWidth={isActive ? 2 : 1.4}
+                    opacity={isActive ? 1 : 0.28}
                     className={animate ? "arch-edge-anim" : undefined}
                     markerEnd={`url(#${isActive ? markerId : `${markerId}-dim`})`}
                   />
@@ -681,15 +673,15 @@ export function ArchitectureDiagram({
                         y={edge.label.y - 10}
                         width={edge.label.w}
                         height="19"
-                        rx="6"
+                        rx="4"
                         fill="#ffffff"
-                        stroke="#e5e8eb"
+                        stroke="#dcdee8"
                       />
                       <text
                         x={edge.label.x}
                         y={edge.label.y + 3}
                         textAnchor="middle"
-                        fill="#4e5968"
+                        fill="#5a5f6e"
                         fontSize="10"
                         fontWeight="700"
                         fontFamily="ui-monospace,Menlo,monospace"
@@ -717,22 +709,22 @@ export function ArchitectureDiagram({
                     y={node.y}
                     width={node.w}
                     height={node.h}
-                    rx="14"
-                    fill={node.highlight ? config.accentSoft : "#ffffff"}
+                    rx="6"
+                    fill="#ffffff"
                     stroke={
                       node.highlight && isActive
                         ? config.accentHex
                         : isActive
-                          ? "#191f28"
-                          : "#d1d6db"
+                          ? "#0a0b0d"
+                          : "#dcdee8"
                     }
-                    strokeWidth={node.highlight ? 1.8 : 1.4}
+                    strokeWidth={node.highlight && isActive ? 1.8 : 1.2}
                   />
                   <text
-                    x={node.x + 16}
-                    y={node.y + 24}
-                    fill={node.highlight ? config.accentHex : "#57606a"}
-                    fontSize="11"
+                    x={node.x + 14}
+                    y={node.y + 23}
+                    fill={node.highlight ? config.accentHex : "#5a5f6e"}
+                    fontSize="10.5"
                     fontWeight="700"
                     fontFamily="ui-monospace,Menlo,monospace"
                   >
@@ -740,11 +732,11 @@ export function ArchitectureDiagram({
                   </text>
                   {node.badge && (
                     <text
-                      x={node.x + node.w - 16}
-                      y={node.y + 24}
+                      x={node.x + node.w - 14}
+                      y={node.y + 23}
                       textAnchor="end"
                       fill={config.accentHex}
-                      fontSize="11"
+                      fontSize="10.5"
                       fontWeight="700"
                       fontFamily="ui-monospace,Menlo,monospace"
                     >
@@ -752,20 +744,20 @@ export function ArchitectureDiagram({
                     </text>
                   )}
                   <text
-                    x={node.x + 16}
-                    y={node.y + 47}
-                    fill="#191f28"
-                    fontSize="15"
-                    fontWeight="800"
+                    x={node.x + 14}
+                    y={node.y + 46}
+                    fill="#0a0b0d"
+                    fontSize="14.5"
+                    fontWeight="700"
                   >
                     {node.title}
                   </text>
                   {node.lines.map((line, idx) => (
                     <text
                       key={line}
-                      x={node.x + 16}
-                      y={node.y + 68 + idx * 19}
-                      fill="#4e5968"
+                      x={node.x + 14}
+                      y={node.y + 67 + idx * 19}
+                      fill="#5a5f6e"
                       fontSize="12"
                     >
                       {line}

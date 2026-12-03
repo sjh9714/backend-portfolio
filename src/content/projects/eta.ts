@@ -197,11 +197,11 @@ export const eta: Project = {
     ],
     domainDiagrams: [
       {
-        src: "/diagrams/domain/eta-contract.webp",
-        alt: "My ETA 도메인 계약: UserProfile, Accessibility UNKNOWN 격리 계약, NavSession GPS 비저장 경계 및 3상태 판정 기준",
-        width: 2080,
-        height: 1164,
-        caption: "도메인 · API 계약: 개인화 프로필, UNKNOWN 격리 규칙, 원본 GPS 미저장 프라이버시 경계",
+        src: "/diagrams/domain/eta-contract.svg",
+        alt: "My ETA 경로 탐색 시퀀스: 중복 역 제거, Singleflight 캐시, 서울 공공데이터 3종 병렬 조회, UNKNOWN 격리, GPS 비저장 경계",
+        width: 1205,
+        height: 589,
+        caption: "도메인 · API 계약: 중복 제거 병렬 조회, UNKNOWN 격리 규칙, 원본 GPS 미저장 프라이버시 경계",
       },
     ],
   },

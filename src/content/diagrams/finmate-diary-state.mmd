@@ -1,0 +1,8 @@
+stateDiagram-v2
+  direction LR
+  [*] --> PENDING : POST /diary<br/>UNIQUE (persona_id, entry_date)
+  PENDING --> GENERATING : 비동기 워커 fal.ai 호출
+  GENERATING --> READY : 이미지 저장 완료
+  GENERATING --> FAILED : 외부 API 오류 · 타임아웃
+  FAILED --> PENDING : 재시도 요청
+  READY --> [*]

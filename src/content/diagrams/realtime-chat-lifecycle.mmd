@@ -1,0 +1,18 @@
+sequenceDiagram
+  actor Sender as 발신자 (app-1)
+  participant Kafka as Kafka (roomId 파티션)
+  participant Consumer as 단일 저장 컨슈머
+  participant DB as PostgreSQL
+  participant Redis as Redis Pub/Sub
+  actor Receiver as 수신자 (app-2)
+
+  Sender->>Kafka: 메시지 발행
+  Kafka->>Consumer: 파티션 순서대로 소비
+  Consumer->>DB: INSERT + 트랜잭션 커밋
+  alt DB 커밋 성공
+    Consumer->>Redis: 확정된 messageId 브로드캐스트
+    Redis-->>Receiver: app-2 세션으로 실시간 전달
+  else DB 저장 실패
+    Consumer-->>Kafka: ACK 보류 (브로드캐스트 생략 · 유령 0건)
+  end
+  Note over DB,Receiver: 5초 단절 후 재연결 복구<br/>구독 복구 -> lastMessageId 이후 조회 -> ID 중복 제거

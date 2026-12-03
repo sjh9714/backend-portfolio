@@ -153,10 +153,10 @@ export const concertBooking: Project = {
     ],
     domainDiagrams: [
       {
-        src: "/diagrams/domain/concert-booking-lifecycle.webp",
-        alt: "Concert Booking 예약 상태 머신(PENDING, CONFIRMED, ADMITTED, CANCELLED)과 seat, idempotency_key, outbox_event 3개 테이블 정합성 경계",
-        width: 2080,
-        height: 1234,
+        src: "/diagrams/domain/concert-booking-lifecycle.svg",
+        alt: "Concert Booking 예약 시퀀스와 좌석 행 잠금, 멱등 키 재시도, Transactional Outbox 취소 소유권 검사 흐름",
+        width: 1364,
+        height: 737,
         caption: "예매 생명주기와 정합성 경계: 좌석 행 잠금 · 멱등 키 · Transactional Outbox · 소유권 검사",
       },
     ],
