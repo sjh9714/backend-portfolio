@@ -118,7 +118,7 @@ export const resume = {
       name: "Concert Booking",
       period: "2026.02 ~ 11",
       role: "개인 프로젝트",
-      summary: "SSE 대기열 · 락 3종 실측 · 멱등 키 · Outbox로 동시성 사고 4종 재현 검증",
+      summary: "SSE 대기열 · 락 3종 실측 · 멱등 키 · Outbox로 동시성 시나리오 4종 재현 검증",
       metric: "잔여석 경합 제거 p95 1,476ms → 346ms · 중복 0건",
     },
     {

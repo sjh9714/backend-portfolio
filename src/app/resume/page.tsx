@@ -82,55 +82,112 @@ export default function ResumePage() {
           </header>
 
           {/* ── 01. 소개 ── */}
-          <section aria-labelledby="resume-intro" className="mt-8 print:mt-6">
+          <section aria-labelledby="resume-intro" className="mt-8 print:mt-4">
             <h2
               id="resume-intro"
               className="text-xs font-bold tracking-wide text-[var(--color-accent)]"
             >
               소개
             </h2>
-            <div className="mt-3 space-y-1.5 text-[15px] leading-[1.78] text-[var(--color-secondary)] print:text-[13.5px]">
+            <div className="mt-3 space-y-1.5 text-[15px] leading-[1.78] text-[var(--color-secondary)] print:mt-2 print:space-y-1 print:text-[12.5px] print:leading-[1.6]">
               {resume.intro.map((line) => (
                 <p key={line.slice(0, 16)}>{line}</p>
               ))}
             </div>
           </section>
 
-          {/* ── 02. 할 수 있는 일 · 기술 역량 ── */}
-          <section aria-labelledby="resume-skills" className="mt-9 print:mt-7">
+          {/* ── 02. 주요 프로젝트 요약 (포트폴리오 상세로 연결) ── */}
+          <section aria-labelledby="resume-projects" className="mt-9 print:mt-5">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2
+                id="resume-projects"
+                className="text-xs font-bold tracking-wide text-[var(--color-accent)]"
+              >
+                주요 프로젝트 요약
+              </h2>
+              <span className="text-xs text-[var(--color-muted)] print:hidden">
+                화면 · 구조 · 실험 상세는 각 페이지에 정리
+              </span>
+            </div>
+
+            <ul className="mt-4 space-y-4 print:mt-2.5 print:space-y-2.5">
+              {resume.projects.map((p) => (
+                <li
+                  key={p.slug}
+                  className="break-inside-avoid grid gap-1 sm:grid-cols-[7.75rem_1fr] sm:gap-5"
+                >
+                  <span className="font-mono text-xs font-medium text-[var(--color-muted)] tabular-nums sm:pt-0.5 print:text-[11px]">
+                    {p.period}
+                  </span>
+                  <div>
+                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                      <h3 className="text-[15px] font-bold text-[var(--color-fg)] print:text-[13px]">
+                        {p.name}
+                      </h3>
+                      <span className="text-xs font-medium text-[var(--color-muted)] print:text-[11px]">
+                        {p.role}
+                      </span>
+                      <Link
+                        href={`/projects/${p.slug}`}
+                        className="text-xs font-semibold text-[var(--color-accent)] hover:underline print:hidden"
+                      >
+                        상세 보기 ↗
+                      </Link>
+                    </div>
+                    <p className="mt-0.5 text-[14px] leading-[1.64] text-[var(--color-secondary)] print:text-[12px] print:leading-[1.5]">
+                      {p.summary}
+                    </p>
+                    <p className="mt-1.5 inline-block rounded-md bg-[var(--color-surface-alt)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--color-fg)] print:mt-0.5 print:bg-transparent print:px-0 print:text-[11px]">
+                      {p.metric}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* ── 03. 할 수 있는 일 · 기술 역량 ── */}
+          <section aria-labelledby="resume-skills" className="mt-9 print:mt-5">
             <h2
               id="resume-skills"
               className="text-xs font-bold tracking-wide text-[var(--color-accent)]"
             >
               할 수 있는 일 · 기술 역량
             </h2>
-            <div className="mt-4 divide-y divide-[var(--color-line)]">
+            <div className="mt-4 divide-y divide-[var(--color-line)] print:mt-2.5">
               {resume.skills.map((skill) => (
                 <div
                   key={skill.area}
-                  className="break-inside-avoid grid gap-1.5 py-3.5 first:pt-0 last:pb-0 sm:grid-cols-[8.5rem_1fr] sm:gap-5 print:py-2.5"
+                  className="break-inside-avoid grid gap-1.5 py-3.5 first:pt-0 last:pb-0 sm:grid-cols-[8.5rem_1fr] sm:gap-5 print:py-2"
                 >
-                  <p className="text-sm font-bold text-[var(--color-fg)]">{skill.area}</p>
+                  <p className="text-sm font-bold text-[var(--color-fg)] print:text-[12.5px]">
+                    {skill.area}
+                  </p>
                   <div>
-                    <p className="text-[14.5px] leading-[1.68] text-[var(--color-secondary)] print:text-[13px]">
+                    <p className="text-[14.5px] leading-[1.68] text-[var(--color-secondary)] print:text-[12px] print:leading-[1.5]">
                       {skill.description}
                     </p>
-                    <p className="mt-1 font-mono text-xs text-[var(--color-muted)]">{skill.stack}</p>
+                    <p className="mt-1 font-mono text-xs text-[var(--color-muted)] print:mt-0.5 print:text-[11px]">
+                      {skill.stack}
+                    </p>
                   </div>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* ── 03. 오픈소스 & 공개 도구 ── */}
-          <section aria-labelledby="resume-oss" className="mt-9 print:mt-7">
+          {/* ── 04. 오픈소스 & 공개 도구 (PDF 2페이지 시작) ── */}
+          <section
+            aria-labelledby="resume-oss"
+            className="mt-9 print:mt-0 print:break-before-page"
+          >
             <h2
               id="resume-oss"
               className="text-xs font-bold tracking-wide text-[var(--color-accent)]"
             >
               오픈소스 &amp; 공개 도구
             </h2>
-            <ul className="mt-4 space-y-4 print:space-y-3">
+            <ul className="mt-4 space-y-4 print:mt-3 print:space-y-3">
               {resume.openSource.map((item) => (
                 <li
                   key={item.title}
@@ -164,15 +221,18 @@ export default function ResumePage() {
             </ul>
           </section>
 
-          {/* ── 04. 활동 · 해커톤 · 교육 ── */}
-          <section aria-labelledby="resume-activities" className="mt-9 print:mt-7">
+          {/* ── 05. 활동 · 해커톤 · 교육 ── */}
+          <section
+            aria-labelledby="resume-activities"
+            className="mt-9 break-inside-avoid print:mt-8"
+          >
             <h2
               id="resume-activities"
               className="text-xs font-bold tracking-wide text-[var(--color-accent)]"
             >
               활동 · 해커톤 · 교육
             </h2>
-            <ul className="mt-4 space-y-4 print:space-y-2.5">
+            <ul className="mt-4 space-y-4 print:mt-3 print:space-y-3">
               {resume.activities.map((item) => (
                 <li
                   key={item.title}
@@ -194,58 +254,10 @@ export default function ResumePage() {
             </ul>
           </section>
 
-          {/* ── 05. 주요 프로젝트 요약 (포트폴리오 상세로 연결) ── */}
-          <section aria-labelledby="resume-projects" className="mt-9 print:mt-7">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2
-                id="resume-projects"
-                className="text-xs font-bold tracking-wide text-[var(--color-accent)]"
-              >
-                주요 프로젝트 요약
-              </h2>
-              <span className="text-xs text-[var(--color-muted)] print:hidden">
-                화면 · 구조 · 실험 상세는 각 페이지에 정리
-              </span>
-            </div>
-
-            <ul className="mt-4 space-y-4 print:space-y-3">
-              {resume.projects.map((p) => (
-                <li
-                  key={p.slug}
-                  className="break-inside-avoid grid gap-1 sm:grid-cols-[7.75rem_1fr] sm:gap-5"
-                >
-                  <span className="font-mono text-xs font-medium text-[var(--color-muted)] tabular-nums sm:pt-0.5">
-                    {p.period}
-                  </span>
-                  <div>
-                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                      <h3 className="text-[15px] font-bold text-[var(--color-fg)] print:text-sm">
-                        {p.name}
-                      </h3>
-                      <span className="text-xs font-medium text-[var(--color-muted)]">{p.role}</span>
-                      <Link
-                        href={`/projects/${p.slug}`}
-                        className="text-xs font-semibold text-[var(--color-accent)] hover:underline print:hidden"
-                      >
-                        상세 보기 ↗
-                      </Link>
-                    </div>
-                    <p className="mt-0.5 text-[14px] leading-[1.64] text-[var(--color-secondary)] print:text-[13px]">
-                      {p.summary}
-                    </p>
-                    <p className="mt-1.5 inline-block rounded-md bg-[var(--color-surface-alt)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--color-fg)] print:bg-transparent print:px-0">
-                      {p.metric}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-
           {/* ── 06. 학력 ── */}
           <section
             aria-labelledby="resume-education"
-            className="mt-9 border-t border-[var(--color-line)] pt-7 print:mt-7 print:pt-5"
+            className="mt-9 break-inside-avoid border-t border-[var(--color-line)] pt-7 print:mt-8 print:pt-6"
           >
             <h2
               id="resume-education"
