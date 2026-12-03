@@ -24,7 +24,7 @@ export function DeviceFrame({
   if (isMobile) {
     return (
       <div
-        className={`relative mx-auto overflow-hidden border-[5px] border-[#191F28] bg-[#191F28] shadow-[0_24px_54px_-22px_rgba(25,31,40,0.34)] ${
+        className={`relative mx-auto overflow-hidden border-[5px] border-[#191F28] bg-[#191F28] shadow-sm ${
           compact ? "w-[170px] rounded-[1.75rem] sm:w-[196px]" : "w-[248px] rounded-[2.25rem] sm:w-[268px]"
         }`}
       >
@@ -49,7 +49,7 @@ export function DeviceFrame({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#D8DDE3] bg-white shadow-[0_24px_56px_-26px_rgba(25,31,40,0.22)]">
+    <div className="overflow-hidden rounded-xl border border-[#D8DDE3] bg-white shadow-sm">
       {/* 미니멀 브라우저 상단 바 */}
       <div
         aria-hidden="true"

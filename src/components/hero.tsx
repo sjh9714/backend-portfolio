@@ -83,7 +83,7 @@ export function Hero() {
         {/* 4개 프로젝트 바로가기 독 */}
         <nav
           aria-label="프로젝트 바로가기"
-          className="mt-12 grid grid-cols-2 gap-2.5 rounded-2xl border border-[var(--color-line)] bg-white/90 p-3 text-left shadow-[0_18px_44px_-26px_rgba(25,31,40,0.16)] backdrop-blur-sm sm:grid-cols-4"
+          className="mt-12 grid grid-cols-2 gap-2.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-3 text-left sm:grid-cols-4"
         >
           {DOCK_ITEMS.map((item) => (
             <Link

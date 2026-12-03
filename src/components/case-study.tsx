@@ -19,7 +19,7 @@ export function CaseStudySection({
     <section
       id={study.id}
       aria-labelledby={`${study.id}-title`}
-      className="scroll-mt-24 rounded-3xl border border-[var(--color-line)] bg-white p-6 sm:p-8 lg:p-10"
+      className="scroll-mt-24 border-t border-[var(--color-line)] pt-12 first:border-t-0 first:pt-0"
     >
       <p className={`text-sm font-bold ${theme.text}`}>
         {String(index + 1).padStart(2, "0")} · {study.domain}

@@ -12,7 +12,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   const previewScreens = isMobileApp ? screens.slice(0, 2) : screens.slice(0, 1);
 
   return (
-    <article className="group rounded-3xl border border-[var(--color-line)] bg-white transition-colors hover:border-[var(--color-line-strong)]">
+    <article className="group rounded-xl border border-[var(--color-line)] bg-white transition-colors hover:border-[var(--color-line-strong)]">
       <Link
         href={`/projects/${project.slug}`}
         className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10"
@@ -72,7 +72,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
 
         {/* 우측: 프로젝트 포인트 배경 위의 실제 디바이스 목업 */}
         <div
-          className={`flex items-center justify-center rounded-2xl border p-6 sm:p-8 lg:col-span-7 ${theme.stageBg} ${theme.stageBorder}`}
+          className={`flex items-center justify-center rounded-lg border p-6 sm:p-8 lg:col-span-7 ${theme.stageBg} ${theme.stageBorder}`}
         >
           {isMobileApp ? (
             <div className="flex items-end justify-center gap-4 sm:gap-6">

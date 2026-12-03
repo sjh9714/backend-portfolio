@@ -142,33 +142,29 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </section>
         )}
 
-        {/* ── 05. 구현 기능 (카드 그리드 격상 + 실행 블록 분리) ── */}
+        {/* ── 05. 구현 기능 ── */}
         <section aria-label="구현 기능" className="mt-20 border-t border-[var(--color-line)] pt-14">
           <p className={`text-sm font-bold ${theme.text}`}>05 구현 기능</p>
           <h2 className="card-title mt-2 text-[var(--color-fg)]">주요 기능과 실행</h2>
 
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          <ul className="mt-8 divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
             {project.features.map((line, idx) => (
               <li
                 key={line.slice(0, 24)}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--color-line)] bg-white p-6 shadow-[0_2px_10px_rgba(25,31,40,0.03)]"
+                className="flex gap-4 py-4 text-[15px] leading-[1.78] text-[var(--color-secondary)]"
               >
-                <div>
-                  <span
-                    className={`inline-block rounded-lg px-2.5 py-1 font-mono text-xs font-bold ${theme.badgeBg} ${theme.badgeText}`}
-                  >
-                    FEATURE {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <p className="mt-4 text-[15px] leading-[1.78] text-[var(--color-secondary)]">
-                    <RichText text={line} />
-                  </p>
-                </div>
+                <span className="shrink-0 pt-0.5 font-mono text-xs font-bold text-[var(--color-muted)]">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <p>
+                  <RichText text={line} />
+                </p>
               </li>
             ))}
           </ul>
 
           {project.service.demo && (
-            <div className="mt-8 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6">
+            <div className="mt-8 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6">
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
                   <p className="text-xs font-bold text-[var(--color-fg)]">로컬 실행</p>

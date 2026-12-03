@@ -18,7 +18,7 @@ export function CaseDiagram({ id, accent, caption }: CaseDiagramProps) {
   return (
     <figure
       data-case-diagram={id}
-      className="overflow-hidden rounded-3xl border border-[var(--color-line)] bg-[var(--color-surface)]"
+      className="overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)]"
     >
       <div className="p-5 sm:p-7">
         {id === "peer-rollup" && <PeerRollupDiagram accent={accent} />}
@@ -111,7 +111,7 @@ function PeerRollupDiagram({ accent }: { accent: ProjectAccent }) {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setSelected(opt.id)}
-              className={`w-full rounded-2xl border p-4 text-left transition-colors ${
+              className={`w-full rounded-lg border p-4 text-left transition-colors ${
                 isSelected
                   ? "border-emerald-600 bg-white shadow-xs"
                   : "border-[var(--color-line)] bg-white/70 hover:border-[var(--color-line-strong)] hover:bg-white"

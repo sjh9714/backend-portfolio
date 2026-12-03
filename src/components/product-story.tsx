@@ -90,7 +90,7 @@ export function ProductStorySection({ project }: { project: Project }) {
           </div>
 
           {activeItem ? (
-            <div className="mt-8 overflow-hidden rounded-3xl border border-[var(--color-line)] bg-white">
+            <div className="mt-8 overflow-hidden rounded-xl border border-[var(--color-line)] bg-white">
               <div className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
                 {/* 좌측: 카운터 + 좌우 화살표 + 큰 본문 + 실화면 미니 썸네일 스트립 */}
                 <div className="flex flex-col justify-between lg:col-span-5">
@@ -233,9 +233,6 @@ export function ProductStorySection({ project }: { project: Project }) {
               <h3 className="text-lg font-bold tracking-tight text-[var(--color-fg)] sm:text-xl">
                 도메인 · 상태 설계
               </h3>
-              <span className="font-mono text-xs font-semibold text-[var(--color-muted)]">
-                Schema &amp; Lifecycle
-              </span>
             </div>
 
             <div className="mt-5 space-y-6">

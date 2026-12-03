@@ -8,9 +8,6 @@ export function FeaturedWork() {
         <h2 id="work-title" className="section-title text-[var(--color-fg)]">
           프로젝트
         </h2>
-        <span className="font-mono text-xs font-semibold text-[var(--color-muted)]">
-          {visibleProjects.length} Projects
-        </span>
       </div>
 
       <div className="mt-8 space-y-8">

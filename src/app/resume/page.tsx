@@ -39,7 +39,7 @@ export default function ResumePage() {
         </div>
 
         {/* Read.cv 미니멀 타임라인 시트 */}
-        <article className="rounded-3xl border border-[var(--color-line)] bg-white px-7 py-10 shadow-[0_8px_32px_-20px_rgba(25,31,40,0.12)] sm:px-12 sm:py-12 print:rounded-none print:border-0 print:p-0 print:shadow-none">
+        <article className="rounded-xl border border-[var(--color-line)] bg-white px-7 py-10 sm:px-12 sm:py-12 print:rounded-none print:border-0 print:p-0">
           {/* ── 헤더 ── */}
           <header className="border-b border-[var(--color-line)] pb-7 print:pb-5">
             <h1 className="text-3xl font-bold tracking-tight text-[var(--color-fg)] sm:text-[34px] print:text-3xl">

@@ -18,14 +18,11 @@ export function OpenSourceSection() {
               외부 생태계 저장소의 실제 버그를 고치고, 반복되는 개발 문제를 CLI · 웹 도구로 공개합니다.
             </p>
           </div>
-          <span className="font-mono text-xs font-semibold text-[var(--color-muted)]">
-            PR 90+ Merged · 3 Public Tools
-          </span>
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {/* 좌측: 외부 오픈소스 기여 */}
-          <div className="flex flex-col justify-between rounded-3xl border border-[var(--color-line)] bg-white p-6 sm:p-8">
+          <div className="flex flex-col justify-between rounded-xl border border-[var(--color-line)] bg-white p-6 sm:p-8">
             <div>
               <div className="flex items-center justify-between gap-3 pb-5">
                 <h3 className="text-lg font-bold tracking-tight text-[var(--color-fg)]">
@@ -82,15 +79,12 @@ export function OpenSourceSection() {
           </div>
 
           {/* 우측: 직접 만든 공개 도구 */}
-          <div className="flex flex-col justify-between rounded-3xl border border-[var(--color-line)] bg-white p-6 sm:p-8">
+          <div className="flex flex-col justify-between rounded-xl border border-[var(--color-line)] bg-white p-6 sm:p-8">
             <div>
               <div className="flex items-center justify-between gap-3 pb-5">
                 <h3 className="text-lg font-bold tracking-tight text-[var(--color-fg)]">
                   직접 만든 공개 도구
                 </h3>
-                <span className="rounded-full bg-[var(--color-surface-alt)] px-3 py-1 font-mono text-xs font-semibold text-[var(--color-secondary)]">
-                  3 Tools
-                </span>
               </div>
 
               <ul className="divide-y divide-[var(--color-line)] border-t border-[var(--color-line)]">

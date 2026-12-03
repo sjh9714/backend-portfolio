@@ -140,7 +140,7 @@ const ARCH_CONFIGS: Record<string, ArchConfig> = {
       {
         id: "all",
         label: "전체 구조",
-        code: "FULL ARCHITECTURE",
+        code: "전체 구조",
         desc: "앱 데이터 계약을 기준으로 원장 조회 · 사전 집계 또래 비교 · 비동기 그림일기를 분리했습니다.",
         metric: "PostgreSQL 16 · fal.ai",
         nodes: ["client", "api", "ledger", "peer", "diary"],
@@ -261,7 +261,7 @@ const ARCH_CONFIGS: Record<string, ArchConfig> = {
       {
         id: "all",
         label: "전체 구조",
-        code: "FULL ARCHITECTURE",
+        code: "전체 구조",
         desc: "외부 API 5종을 provider 어댑터로 묶고, 개인 보행속도 보정과 접근성 병렬 조회를 수행합니다.",
         metric: "FastAPI · 외부 API 5종",
         nodes: ["client", "engine", "route", "access", "profile"],
@@ -382,7 +382,7 @@ const ARCH_CONFIGS: Record<string, ArchConfig> = {
       {
         id: "all",
         label: "전체 구조",
-        code: "FULL ARCHITECTURE",
+        code: "전체 구조",
         desc: "SSE 대기열 통과 후 좌석 행 잠금 · 멱등 키로 예약을 확정하고, 취소 이벤트는 Outbox와 소유권 검사로 보호합니다.",
         metric: "3회 반복 전 시나리오 통과",
         nodes: ["queue", "api", "seat", "outbox", "kafka"],
@@ -510,7 +510,7 @@ const ARCH_CONFIGS: Record<string, ArchConfig> = {
       {
         id: "all",
         label: "전체 구조",
-        code: "FULL ARCHITECTURE",
+        code: "전체 구조",
         desc: "방 ID 파티션으로 순서를 잡고 단일 컨슈머가 DB 커밋 완료 뒤 Redis Pub/Sub으로 모든 서버에 전파합니다.",
         metric: "서버 2대 · Kafka · Redis",
         nodes: ["app1", "app2", "kafka", "consumer", "pg", "redis"],

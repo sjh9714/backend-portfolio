@@ -201,7 +201,7 @@ export const finmate: Project = {
         alt: "FinMate 도메인 모델 ERD: finmate_user와 persona 분리 및 ledger_entry, persona_month, mission, point_ledger, diary_entry 관계",
         width: 1449,
         height: 464,
-        caption: "도메인 스키마: 로그인 계정과 2,000명 모집단을 분리하고 거래 원장을 유일한 진실로 두는 구조",
+        caption: "도메인 스키마: 로그인 계정과 2,000명 모집단을 분리하고 거래 원장을 기준 데이터로 두는 구조",
       },
       {
         src: "/diagrams/domain/finmate-diary-state.svg",
