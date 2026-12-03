@@ -33,11 +33,6 @@ export function Hero() {
     <section
       aria-label="소개"
       className="border-b border-[var(--color-line)] bg-white"
-      style={{
-        backgroundImage:
-          "radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.08), transparent 58%), radial-gradient(#e5e8eb 1px, transparent 1px)",
-        backgroundSize: "100% 100%, 24px 24px",
-      }}
     >
       <div className="mx-auto max-w-5xl px-6 pb-14 pt-16 text-center sm:pb-16 sm:pt-24">
         <h1 className="text-4xl font-bold tracking-tight text-[var(--color-fg)] sm:text-6xl">

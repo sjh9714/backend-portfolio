@@ -2,8 +2,8 @@ export const profile = {
   name: "성진혁",
   role: "Product Engineer · Backend Developer",
   tagline: "Java · Spring · TypeScript · React",
-  headline: "사용자 문제에서 출발해, 화면부터 서버까지 직접 만들어 검증합니다",
-  lead: "제품 가설을 실제 모바일 · 웹 화면으로 풀어내고, 동시성 충돌 · 정합성 누락 · 조회 지연을 같은 조건에서 재현하고 측정해 해결합니다.",
+  headline: "화면과 백엔드를 함께 구현하고, 성능 · 정합성 문제를 측정해 개선합니다",
+  lead: "웹 · 모바일 화면과 백엔드 API를 함께 개발합니다. 동시성 충돌 · 데이터 정합성 · 조회 지연 문제는 같은 조건에서 재현하고 측정해 해결합니다.",
   snapshot: [
     {
       label: "하나금융그룹 × 금융감독원",
