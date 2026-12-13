@@ -7,7 +7,7 @@ export const eta: Project = {
   award: "하나금융그룹 × SK텔레콤 Tech4Good 해커톤",
   domain: "교통약자 배리어프리 길찾기 · 개인화 ETA",
   period: "2026.07 ~ 2026.08",
-  role: "백엔드 · 프론트엔드 · 외부 API 통합 (커밋 91%)",
+  role: "FastAPI 백엔드 · 외부 API 5종 통합 · React 모바일 웹",
   team: "7명 (개발 4 · 기획 · 리서치 3) · 24시간 해커톤 + 후속 보강",
   service: {
     what: [
@@ -182,7 +182,7 @@ export const eta: Project = {
         subtitle: "FastAPI · HTTPX · asyncio.gather",
         items: [
           "Kakao · TMAP · 서울 버스 · 지하철 · 엘리베이터 API 통합",
-          "중복 역 · 정류장 제거(**60회 → 20회**) 및 타임아웃 시 **UNKNOWN 격리**",
+          "중복 역 · 정류장 제거(**60회 → 20회**) 및 타임아웃 시 **UNKNOWN 분리**",
         ],
       },
       {
@@ -198,10 +198,10 @@ export const eta: Project = {
     domainDiagrams: [
       {
         src: "/diagrams/domain/eta-contract.svg",
-        alt: "My ETA 경로 탐색 시퀀스: 중복 역 제거, Singleflight 캐시, 서울 공공데이터 3종 병렬 조회, UNKNOWN 격리, GPS 비저장 경계",
+        alt: "My ETA 경로 탐색 시퀀스: 중복 역 제거, Singleflight 캐시, 서울 공공데이터 3종 병렬 조회, UNKNOWN 분리, GPS 비저장 경계",
         width: 1205,
         height: 589,
-        caption: "도메인 · API 계약: 중복 제거 병렬 조회, UNKNOWN 격리 규칙, 원본 GPS 미저장 프라이버시 경계",
+        caption: "도메인 · API 계약: 중복 제거 병렬 조회, UNKNOWN 분리 규칙, 원본 GPS 미저장 프라이버시 경계",
       },
     ],
   },
@@ -234,7 +234,7 @@ export const eta: Project = {
   },
   links: { github: "https://github.com/tech4good-2026/eta" },
   claimBoundary: [
-    "협업 범위: Tech4Good 24시간 해커톤 팀 프로젝트(7인)에서 코드 커밋 기준 91%를 작성했으며, 서비스 품질 보장 범위는 서울시입니다.",
+    "협업 범위: Tech4Good 24시간 해커톤 팀 프로젝트(7인)에서 FastAPI 백엔드와 외부 API 5종 통합, 이후 React 모바일 웹 리뉴얼을 담당했으며, 서비스 품질 보장 범위는 서울시입니다.",
     "측정 기준: 접근성 병렬화 수치는 외부 호출 1건당 50ms를 주입해 호출 구조를 비교한 값이며 운영 API 응답 분포가 아닙니다.",
   ],
 };

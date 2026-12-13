@@ -83,12 +83,12 @@ export const resume = {
     {
       period: "2026.09 ~ 현재",
       title: "UMC 가톨릭대학교 11기",
-      detail: "Product Engineering · Web 파트 활동",
+      detail: "Product Engineering · Web 파트 · 스터디장",
     },
     {
       period: "2026.07 ~ 08",
       title: "하나금융그룹 × SK텔레콤 Tech4Good 2026",
-      detail: "교통약자 배리어프리 길찾기 My ETA 개발 (코드 커밋 91%)",
+      detail: "교통약자 배리어프리 길찾기 My ETA 백엔드 · 외부 API 통합",
     },
     {
       period: "2026.04 ~ 08",
@@ -116,7 +116,7 @@ export const resume = {
     {
       slug: "concert-booking",
       name: "Concert Booking",
-      period: "2026.02 ~ 11",
+      period: "2026.02 ~ 04",
       role: "개인 프로젝트",
       summary: "SSE 대기열 · 락 3종 실측 · 멱등 키 · Outbox로 동시성 시나리오 4종 재현 검증",
       metric: "잔여석 경합 제거 p95 1,476ms → 346ms · 중복 0건",
@@ -124,7 +124,7 @@ export const resume = {
     {
       slug: "realtime-chat",
       name: "Realtime Chat",
-      period: "2026.02 ~ 12",
+      period: "2026.02 ~ 04",
       role: "개인 프로젝트",
       summary: "서버 2대 Kafka · Redis Pub/Sub 저장 후 전달 및 재연결 구간 보충",
       metric: "목록 10,000행 → 100행 · 4,900건 누락 · 중복 0건",

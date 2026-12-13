@@ -5,7 +5,7 @@ export const realtimeChat: Project = {
   name: "Realtime Chat",
   accent: "teal",
   domain: "다중 서버 실시간 채팅 · 메시지 정합성 · 조회 최적화",
-  period: "2026.02 ~ 2026.12",
+  period: "2026.02 ~ 2026.04",
   role: "설계 · 구현 · 측정 전체 (개인 프로젝트)",
   service: {
     what: [
@@ -67,7 +67,7 @@ export const realtimeChat: Project = {
       {
         tag: "성능 · 목록 조회",
         stat: "48.3ms → 13.5ms",
-        title: "방 × 인원 곱셈 읽기를 방 수 비례로",
+        title: "JOIN FETCH 중복 조회를 방 수 비례로",
         detail: "방 50개 · 200명 기준 **10,000행 → 100행**, 반복 조회는 Redis 캐시로 0문 처리",
       },
     ],
