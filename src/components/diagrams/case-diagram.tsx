@@ -563,7 +563,7 @@ function RoomListDiagram({ accent }: { accent: ProjectAccent }) {
             방 50개 · 방마다 200명 · 2026-12-01 같은 컨테이너 3회 비교
           </p>
           <p className="mt-1 text-sm font-bold text-[var(--color-fg)]">
-            방 × 인원 곱셈 읽기 vs 필요한 값만 분리 조회
+            JOIN FETCH 중복 조회 vs 필요한 값만 분리 조회
           </p>
         </div>
 
