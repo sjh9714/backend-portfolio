@@ -7,7 +7,7 @@ export const finmate: Project = {
   award: "하나금융그룹 × 금융감독원 청년 금융인재 결선 진출",
   domain: "청년 금융 온보딩 · 소셜 핀테크",
   period: "2026.04 ~ 2026.08",
-  role: "웹앱 · 백엔드 API 단독 개발",
+  role: "화면 설계 · 웹앱 · 백엔드 API 개발",
   team: "4명 (기획 2 · 개발 1(본인) · 데이터 1) · 팀 가가제작소",
   service: {
     what: [
@@ -68,7 +68,7 @@ export const finmate: Project = {
       "금융이 막막한 20대가 **또래 구경 → 오늘의 작은 미션 → AI 그림일기**로 첫 금융 습관을 시작하는 소셜 핀테크",
     highlights: [
       { label: "또래 비교 사전 집계", value: "p50 68.3ms → 3.5ms" },
-      { label: "결선 진출 · 단독 개발", value: "웹앱 5탭 · 백엔드 API" },
+      { label: "결선 진출 · 개발 전담", value: "웹앱 5탭 · 백엔드 API" },
     ],
     problemHeadline: "20대 금융 온보딩을 위한 또래 비교 · 원장 미션 · AI 그림일기",
     problemSummary: [

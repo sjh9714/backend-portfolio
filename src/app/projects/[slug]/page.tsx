@@ -50,35 +50,34 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         {/* ── 프로젝트 헤더 ── */}
         <header className="mt-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={`rounded-full px-3 py-1 text-xs font-semibold ${theme.badgeBg} ${theme.badgeText}`}
-            >
-              {project.domain}
-            </span>
+          <p className="text-xs font-medium text-[var(--color-muted)] sm:text-sm">
+            <span>{project.domain}</span>
             {project.award && (
-              <span className="rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1 text-xs font-semibold text-[var(--color-secondary)]">
-                {project.award}
-              </span>
+              <>
+                <span aria-hidden="true" className="mx-2">
+                  ·
+                </span>
+                <span>{project.award}</span>
+              </>
             )}
-          </div>
+          </p>
 
-          <h1 className="display-title mt-5 text-[var(--color-fg)]">{project.name}</h1>
+          <h1 className="display-title mt-3 text-[var(--color-fg)]">{project.name}</h1>
           <p className="mt-4 max-w-[62ch] text-base leading-[1.8] text-[var(--color-secondary)] sm:text-lg">
             <RichText text={project.story.tagline} />
           </p>
 
-          <dl className="mt-8 grid gap-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5 text-sm sm:grid-cols-3">
+          <dl className="mt-8 grid gap-5 border-y border-[var(--color-line)] py-5 text-sm sm:grid-cols-3">
             <div>
-              <dt className="text-xs font-semibold text-[var(--color-muted)]">기간</dt>
+              <dt className="text-xs font-medium text-[var(--color-muted)]">기간</dt>
               <dd className="mt-1 font-semibold text-[var(--color-fg)]">{project.period}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold text-[var(--color-muted)]">역할</dt>
+              <dt className="text-xs font-medium text-[var(--color-muted)]">역할</dt>
               <dd className="mt-1 font-semibold text-[var(--color-fg)]">{project.role}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold text-[var(--color-muted)]">참여 인력</dt>
+              <dt className="text-xs font-medium text-[var(--color-muted)]">참여 인력</dt>
               <dd className="mt-1 font-semibold text-[var(--color-fg)]">
                 {project.team ?? "개인 프로젝트"}
               </dd>

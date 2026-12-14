@@ -2,25 +2,25 @@
 // 이미지가 디코드되는 동안 <img> 배경으로 깔리는 20px 흐림 미리보기.
 export const PLACEHOLDERS: Record<string, string> = {
   "/screens/chat-conversation":
-    "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAQAwCdASoUAAwAPt1cpkyopSOiMAgBEBuJZwAAetENeAAA/vDatRK/sSehRyFoXddgS4P0swAAAA==",
+    "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABwAwCdASoUAAsAPt1ep00opSOiMAgBEBuJZwAAUqbF79G+iAAA/uoifu76VXZnv1elYXdxXWj9xwAA",
   "/screens/chat-rooms":
-    "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAQAwCdASoUAAwAPt1apkyopSOiMAgBEBuJZwAAetEN48AA/vDbIaLNU4aIzKz8ndxW2AAA",
+    "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACQAwCdASoUAAsAPt1eqE0opSQiMAgBEBuJZwAAUqqDhcQ0cegAAP7qIn7u+lU/uhqSY3PdwYhvoHgA",
   "/screens/concert-catalog":
-    "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwBACdASoUAAwAPt1ep00opSOiMAgBEBuJZgCdMoKP+AsULx1pCcW3b6AA/qN8EKG+UY0RGTT+dWinwEuOxHnSnjKDyrRl3Xhh81SBxSOa0wdjjTJCS6tpLO4wAA==",
+    "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAQAwCdASoUAAwAPt1cpkyopSOiMAgBEBuJaQAAW+nRskAA/vPIfBECBzx0YTLGeuXsAAAA",
   "/screens/concert-queue":
-    "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAgCdASoUAAwAPt1cpkyopSOiMAgBEBuJaQAAetCIAAD+8P3IASHRQRNgAAAA",
+    "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAgCdASoUAAwAPt1cpkyopSOiMAgBEBuJaQAAlYgAAP7xP4OJi6CgAAA=",
   "/screens/concert-seats":
-    "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAABwAwCdASoUAAwAPt0+s1SooiWjmAEQG4lpAABc6KtGkQDiHtAA/u/Hpdq/5Uk7Cr8W+4xQAAA=",
+    "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAwCdASoUAAsAPt1eqU2opSQiMAgBEBuJZwAAW4S/Wg5O72p0AAD+8d6TQDm8zGbpfVRefC2UpjVecFRZ1ICAAAA=",
   "/screens/eta-arrival":
-    "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBQCdASoUACsAPt1eqE2opSQiMBqoARAbiWMAxgQ6fXLbf4sYdRn/1Am5xzvQT4tyYAD+9wKbHeirhuCZ+5A3ihiOs15IgBeKcAvcr5VbbJem0XlpXaMhNAeAqxpcpURuVaeYEzoxxfAA",
+    "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwBQCdASoUACsAPtVWo0yoJKMiNVv4AQAaiWUAzNAhXtSQL7fQ9WfnmFhQ3chqk/bFcWL+T5AA/vHyNvaqO7RNKOtBox6Eg4Q6Ca+tGi0RhZ+gw8pPFMWLXsW0YIyzrtKxJO7++TzILsl2jlmhksUnTyL2AtE1SPLOD2cl3OUR01C2GWRAAA==",
   "/screens/eta-map":
-    "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoUACsAPtlcpUyoJaOiNVgIAQAbCWcA0bweNRomNprm4ECVpGlAAP7wqUvqAHhhFdn5ukd9YN68rzKuHLXfnOwUeEaTAazm+gPUfjJ8CLOHK905ktH4b/QY6gAAAA==",
+    "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwBACdASoUACsAPt1iqU+opSOjKrgKARAbiWcAxCQLLdiYVuLWAoquoitS5EfB2gAA/vHToyNzuZhrLRBsn40she+eXF0dCUlccJCpwoR+Tvp1MtiBfqIGleKbKpwcOG/Qf2QWCh4AAA==",
   "/screens/eta-preferences":
-    "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQBACdASoUACsAPt1kq04opaQiKqoBEBuJQBibB0+sbY8ZaaY3P4R4CpqrQNAA/vc83KeNcXnV9L5NQcXAedlBjPabZAfIh3paio/QtBUVMmmOaUneraLWRW51ZL/MKV29it8Xkw8p56xdU2OlsCl6SqjDs094wAA=",
+    "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBQCdASoUACsAPt1krE8opaQiKrgKARAbiUAZgB6AsV+ajSvR8fUhAdI4W61QBxCmC7sAAP70ETg926fK2rfPlXucGBGZfNK+WkcK0tJx/lkbPe9KdbBQlvtMC616kqyCrnmSHUrcNyGdLgyG6FzAjyZwmit8BQ3rVwlHB+aySOT2Kc1bzCK2HgAAAA==",
   "/screens/eta-profile":
-    "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBACdASoUACsAPt1mp04opiOiMBVYARAbiUAZVoXNomx5Vg8yavbIqzYuAAAA/vPGpm1i+rmbSVU5i7Q+mG3IieVfuaLdPhktpIH6O1Omwnq92ljXFTm9E3p3/KVm5LjjeZWi32+MDz62ZQ5vtcq7Mmiq1L0OiDiGKNAAAAA=",
+    "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACwBACdASoUACsAPt1gqU0opaQlsBVaqRAbiWMAzrA2WeHwFDmmZJKSwow0CRYAAP7x011gngTr09dTg20PYd1VnzX4/CFxoryqquErRl1nBdnlqjM5dsfjwPch1R7tmfMfIZ6Wq4G2Oi5XV7boILgP+7UZaqA76iMYAAAA",
   "/screens/eta-routes":
-    "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABQAwCdASoUACsAPt1mqVEopTEjpWsyIBuJaQDSrBDGnig0AAD+8NMqzQvWcA4hlyYBgRvnMQUZ77LKrIHUYQAA",
+    "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQBACdASoUACsAPt1iqE6opaOjMBVYARAbiWcAyngLTf61QRzki+LKjNvGQw2igAD+83WMKIBwIcqgH6CxdzVFBZnyaa2Drh9ehBbOERHoqp5MtB9r+ERL/twYYAhNuv6AAA==",
   "/screens/finmate-diary":
     "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBgCdASoUACsAPt1gqU+opSOiMBVYARAbiWUAw3AsJ/V248w1IL1zFUw/FuqVfyqNfVSgTeQcHhygAP708CxXQBmk4iHIW/twTnaLPNLT4U2+y7LZ5XZ3lk9DZNoI7Sue3MkKTYmaJy18xLid1gEx2LispEJegIiMStgSXXOPfACNu8AZfh/8G8nltIEFCPUSCwztB/wizgbEsRTry+AA",
   "/screens/finmate-feed":
@@ -32,11 +32,11 @@ export const PLACEHOLDERS: Record<string, string> = {
   "/screens/finmate-my":
     "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQBACdASoUACsAPt1iokyoqiMiMBqqqUAbiWcAzBw96NY7SzImdLyf4sNXbjgA/vJPl+NA4vOLDCaSbJCNGveWRW+AMOo8X6cYkhkGZCh70dXlOGHSfNwA",
   "/images/card-chat":
-    "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAgCdASoUABAAPt1cpkyopSOiMAgBEBuJaQAAe/QAAP7wyBCmjvYGF/IS8AAA",
+    "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAABQAwCdASoUABAAPt1cpkyopSOiMAgBEBuJaQAASoSM0O+CAAD+7qHZuf/xQ4BmoAAAAA==",
   "/images/card-concert":
-    "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoUABAAPt1cp0yopSOiMAgBEBuJZACdMoADTuATWzHPGy3DoAD+J7fywUw2Pd6oExAN+gk9rdF6mA+e6Dj0BOwhBrALc6YVLQsg514bLXcq9GFRsBITPlg6AdTe23Oz0EbMKAAA",
+    "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABQAwCdASoUABAAPt1cpkyopSOiMAgBEBuJaQAAW/FMEjvaQAD+835dRwC76inE8GDHILYIn/wHAAAA",
   "/images/card-eta":
-    "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASoUABAAPt1cpkyopSOiMAgBEBuJZwAAetGDSUAA/vCXjxrm9dofB63FyWqEDHLwAAA=",
+    "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAQAwCdASoUABAAPt1cpkyopSOiMAgBEBuJZwAAg++BArAA/vCAy2jeTGxbp7LuApmi4Lt7/JMJeAAA",
   "/images/card-finmate":
     "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoUABAAPt0+s1SooiWjmAEQG4llAABc6LodZSVfbOAA/vHVUeR7/lSKmSgqwYfvcycphc87NHwV9a6NgAA=",
 };
