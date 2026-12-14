@@ -86,7 +86,7 @@ export const resume = {
       detail: "Product Engineering · Web 파트 · 스터디장",
     },
     {
-      period: "2026.07 ~ 08",
+      period: "2026.07",
       title: "하나금융그룹 × SK텔레콤 Tech4Good 2026",
       detail: "교통약자 배리어프리 길찾기 My ETA 백엔드 · 외부 API 통합",
     },
@@ -108,7 +108,7 @@ export const resume = {
     {
       slug: "eta",
       name: "My ETA",
-      period: "2026.07 ~ 08",
+      period: "2026.07",
       role: "풀스택 · 외부 API 5종",
       summary: "교통약자 개인 보행속도 보정 길찾기 · 미확인 시설 UNKNOWN 명시 계약",
       metric: "외부 호출 60회 → 20회 · 모의 대기 3,097ms → 52ms",

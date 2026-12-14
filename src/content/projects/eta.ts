@@ -6,7 +6,7 @@ export const eta: Project = {
   accent: "blue",
   award: "하나금융그룹 × SK텔레콤 Tech4Good 해커톤",
   domain: "교통약자 배리어프리 길찾기 · 개인화 ETA",
-  period: "2026.07 ~ 2026.08",
+  period: "2026.07",
   role: "FastAPI 백엔드 · 외부 API 5종 통합 · React 모바일 웹",
   team: "7명 (개발 4 · 기획 · 리서치 3) · 24시간 해커톤 + 후속 보강",
   service: {
